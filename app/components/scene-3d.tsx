@@ -1,6 +1,6 @@
 'use client';
 
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float, MeshDistortMaterial, Points, PointMaterial } from '@react-three/drei';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { Group, Points as ThreePoints } from 'three';
@@ -74,7 +74,7 @@ function Spinner({
   );
 }
 
-function World({ p, narrow }: { p: Palette; narrow: boolean }) {
+function World({ p, narrow, still }: { p: Palette; narrow: boolean; still: boolean }) {
   const rig = useRef<Group>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const side = narrow ? 1.3 : 4.2;
@@ -88,10 +88,18 @@ function World({ p, narrow }: { p: Palette; narrow: boolean }) {
     return () => window.removeEventListener('pointermove', move);
   }, []);
 
+  // reduced motion renders on demand, so scrolling has to ask for the frame
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    const redraw = () => invalidate();
+    window.addEventListener('scroll', redraw, { passive: true });
+    return () => window.removeEventListener('scroll', redraw);
+  }, [invalidate]);
+
   useFrame(({ camera }) => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? window.scrollY / max : 0;
-    camera.position.y += (-progress * DEPTH - camera.position.y) * 0.07;
+    camera.position.y += (-progress * DEPTH - camera.position.y) * (still ? 1 : 0.07);
     camera.position.x += (pointer.current.x * 0.7 - camera.position.x) * 0.04;
     if (rig.current) rig.current.rotation.y += (pointer.current.x * 0.06 - rig.current.rotation.y) * 0.04;
   });
@@ -119,7 +127,7 @@ function World({ p, narrow }: { p: Palette; narrow: boolean }) {
         </mesh>
       </Spinner>
 
-      <Spinner position={[-side - 2.6, -6, -4]} speed={0.25}>
+      <Spinner position={[-side - 3.6, -7.5, -5]} speed={0.25}>
         <mesh>
           <torusKnotGeometry args={[1.1, 0.34, 180, 24]} />
           <meshStandardMaterial color={p.third} {...solid} />
@@ -176,7 +184,7 @@ export default function Scene3D() {
       <directionalLight position={[4, 5, 6]} intensity={1.6} />
       <pointLight position={[-6, -4, 3]} intensity={40} color={p.second} />
       <pointLight position={[6, -16, 3]} intensity={40} color={p.third} />
-      <World p={p} narrow={narrow} />
+      <World p={p} narrow={narrow} still={still} />
     </Canvas>
   );
 }
