@@ -1,10 +1,22 @@
 {
   "summary": "Front-end-focused Full Stack Developer with 2 years of experience building production web applications for government, enterprise, and SaaS products — React, Next.js, Vue.js, TypeScript, WebSocket systems, role-based access control, and multilingual RTL interfaces, with practical back-end experience in Node.js, NestJS, and SQL databases.",
   "stats": [
-    { "num": "1.5M+", "label": "records managed" },
-    { "num": "500K+", "label": "users served" },
-    { "num": "10+", "label": "platforms integrated" },
-    { "num": "2", "label": "years shipping" }
+    {
+      "num": "1.5M+",
+      "label": "records managed"
+    },
+    {
+      "num": "500K+",
+      "label": "users served"
+    },
+    {
+      "num": "10+",
+      "label": "platforms integrated"
+    },
+    {
+      "num": "2",
+      "label": "years shipping"
+    }
   ],
   "services": [
     {
@@ -51,15 +63,29 @@
     },
     {
       "label": "Databases",
-      "items": ["PostgreSQL", "MySQL", "MongoDB"]
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB"
+      ]
     },
     {
       "label": "Languages",
-      "items": ["HTML", "CSS", "JavaScript", "TypeScript"]
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript"
+      ]
     },
     {
       "label": "UI Libraries",
-      "items": ["Tailwind CSS", "shadcn/ui", "Mantine UI", "Hero UI"]
+      "items": [
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Mantine UI",
+        "Hero UI"
+      ]
     },
     {
       "label": "Localization",
@@ -88,39 +114,86 @@
   "projects": [
     {
       "idx": "PRJ-01",
-      "title": "Technical Support System",
+      "title": "StarDesk",
       "category": "SaaS",
-      "desc": "Real-time customer communication platform. Built the agent dashboard — WebSocket live chat, ticketing for hundreds of daily tickets, 4-language localization — and building its Web SDK: a framework-agnostic TypeScript chat widget isolated in Shadow DOM, shipped as an npm package and versioned CDN script.",
-      "tags": ["React", "WebSocket", "TypeScript", "Shadow DOM", "i18n"],
+      "desc": "Technical Support System: a real-time customer communication platform.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "WebSocket",
+        "Next.js",
+        "i18n"
+      ],
       "metric": "10+",
-      "metricLabel": "production platforms"
+      "metricLabel": "production platforms",
+      "parts": [
+        {
+          "name": "Agent Dashboard",
+          "desc": "Live chat and ticketing for hundreds of daily tickets, in 4 languages."
+        },
+        {
+          "name": "Web SDK (in progress)",
+          "desc": "Embeddable TypeScript widget isolated in Shadow DOM."
+        },
+        {
+          "name": "Landing Page (in progress)",
+          "desc": "Product site in Next.js with pricing and book-a-demo."
+        }
+      ]
     },
     {
       "idx": "PRJ-02",
-      "title": "Dashboard Entrepreneurship",
+      "title": "Riyada",
       "category": "Gov",
-      "desc": "Ministry of Higher Education control panel managing 1.5M+ student and project records, with role-based access for 50+ user roles, a streamlined project review workflow, and messaging handling thousands of messages a day.",
-      "tags": ["React", "RBAC", "Large tables", "Messaging"],
-      "link": "https://e.mohesr.gov.iq/ar",
-      "metric": "1.5M+",
-      "metricLabel": "student & project records"
+      "desc": "Entrepreneurship Directorate platform.",
+      "tags": [
+        "React",
+        "Vite",
+        "Next.js",
+        "Permissions",
+        "ar/en"
+      ],
+      "link": "https://riyada.iq/en",
+      "metric": "500K+",
+      "metricLabel": "users",
+      "parts": [
+        {
+          "name": "Admin Dashboard",
+          "desc": "500,000+ users, dynamic roles across 15+ permission levels."
+        },
+        {
+          "name": "Landing Page",
+          "desc": "Public site in Next.js, Arabic and English."
+        }
+      ]
     },
     {
       "idx": "PRJ-03",
-      "title": "Riyada",
+      "title": "Dashboard Entrepreneurship",
       "category": "Gov",
-      "desc": "Entrepreneurship Directorate admin dashboard managing data for 500,000+ users with dynamic roles across 15+ permission levels, plus the public landing page in Next.js with Arabic and English localization.",
-      "tags": ["React", "Vite", "Next.js", "Permissions", "ar/en"],
-      "link": "https://riyada.iq/en",
-      "metric": "500K+",
-      "metricLabel": "users"
+      "desc": "Ministry of Higher Education control panel managing 1.5M+ student and project records, with role-based access for 50+ user roles, a streamlined project review workflow, and messaging handling thousands of messages a day.",
+      "tags": [
+        "React",
+        "RBAC",
+        "Large tables",
+        "Messaging"
+      ],
+      "link": "https://e.mohesr.gov.iq/ar",
+      "metric": "1.5M+",
+      "metricLabel": "student & project records"
     },
     {
       "idx": "PRJ-04",
       "title": "Archive Documents",
       "category": "Gov",
       "desc": "Baghdad Chamber of Commerce document archive: 85,000+ importer and exporter records with fast search, separate manager and employee panels, 8 permission tiers, and the platform landing page.",
-      "tags": ["React", "Vite", "Mantine", "Hero UI", "Search"],
+      "tags": [
+        "React",
+        "Vite",
+        "Mantine",
+        "Hero UI",
+        "Search"
+      ],
       "metric": "85K+",
       "metricLabel": "importer & exporter records"
     },
@@ -129,7 +202,13 @@
       "title": "Hospital System",
       "category": "Product",
       "desc": "QR-based room scanning and inventory tracking across 200+ rooms, with real-time availability of rooms, equipment and items, and role-based access for staff across 15+ departments.",
-      "tags": ["React", "Vite", "React Query", "JWT", "QR"],
+      "tags": [
+        "React",
+        "Vite",
+        "React Query",
+        "JWT",
+        "QR"
+      ],
       "metric": "200+",
       "metricLabel": "rooms tracked live"
     },
@@ -137,39 +216,62 @@
       "idx": "PRJ-06",
       "title": "Karwatt Taxi",
       "category": "Landing",
-      "desc": "Responsive landing page for a fully electric taxi platform serving 50K+ monthly visitors, deployed with Docker and nginx.",
-      "tags": ["Next.js", "Docker", "nginx"],
-      "link": "https://karwatt.taxi",
-      "metric": "50K+",
-      "metricLabel": "monthly visitors"
+      "desc": "Responsive landing page for a fully electric taxi platform, deployed with Docker and nginx.",
+      "tags": [
+        "Next.js",
+        "Docker",
+        "nginx"
+      ],
+      "link": "https://karwatt.taxi"
     },
     {
       "idx": "PRJ-07",
       "title": "Kar Dashboard",
       "category": "Product",
       "desc": "Admin dashboard for a ride-hailing platform — multi-tenant, localized in English, Arabic and Sorani, with Mapbox maps.",
-      "tags": ["React 19", "Vite", "TanStack Query", "shadcn/ui", "Mapbox GL"]
+      "tags": [
+        "React 19",
+        "Vite",
+        "TanStack Query",
+        "shadcn/ui",
+        "Mapbox GL"
+      ]
     },
     {
       "idx": "PRJ-08",
       "title": "Tajer Baghdad",
       "category": "Gov",
       "desc": "Certificate of Origin portal for Baghdad traders — an Arabic-first, right-to-left interface.",
-      "tags": ["Vue 3", "Element Plus", "Bootstrap", "RTL"]
+      "tags": [
+        "Vue 3",
+        "Element Plus",
+        "Bootstrap",
+        "RTL"
+      ]
     },
     {
       "idx": "PRJ-09",
       "title": "EPMS Dashboard",
       "category": "Product",
       "desc": "Internal dashboard for LightRing built on a typed OpenAPI client, with i18next localization.",
-      "tags": ["React", "Vite", "TypeScript", "i18next", "OpenAPI"]
+      "tags": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "i18next",
+        "OpenAPI"
+      ]
     },
     {
       "idx": "PRJ-10",
       "title": "Dynamic Resume Platform",
       "category": "Personal",
       "desc": "A dynamic resume platform: a NestJS + Prisma API with a Next.js front end.",
-      "tags": ["NestJS", "Prisma", "Next.js"]
+      "tags": [
+        "NestJS",
+        "Prisma",
+        "Next.js"
+      ]
     }
   ],
   "experience": [
@@ -213,7 +315,13 @@
     }
   ],
   "spokenLanguages": [
-    { "name": "Arabic", "level": "Native" },
-    { "name": "English", "level": "Intermediate (B1)" }
+    {
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Intermediate (B1)"
+    }
   ]
 }

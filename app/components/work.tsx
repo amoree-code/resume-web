@@ -1,61 +1,54 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import SplitReveal from "./split-reveal";
 import type { Project } from "@/lib/portfolio";
 import { RESUME_URL } from "@/lib/contact";
 
-gsap.registerPlugin(ScrollTrigger);
-
-// Spotlight follows the pointer: the card's ::before reads --mx / --my.
-function trackPointer(e: PointerEvent<HTMLElement>) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-}
+// Fewest slots around the ring: with fewer cards they sit on an arc and do not wrap.
+const MIN_SLOTS = 8;
+const DRAG_STEP = 90;
 
 export default function Work({ projects }: { projects: Project[] }) {
-  const reduceMotion = useReducedMotion();
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [category, setCategory] = useState("All");
+  // unbounded on purpose, so the ring keeps turning the same way past the last card
+  const [turn, setTurn] = useState(0);
+  const drag = useRef<number | null>(null);
 
   const categories = useMemo(
     () => ["All", ...Array.from(new Set(projects.map((p) => p.category)))],
     [projects]
   );
-  const visibleProjects = useMemo(
-    () =>
-      activeCategory === "All"
-        ? projects
-        : projects.filter((p) => p.category === activeCategory),
-    [projects, activeCategory]
-  );
+  const visible = category === "All" ? projects : projects.filter((p) => p.category === category);
 
-  // First reveal on scroll: card contents rise in a stagger. GSAP drives the inner
-  // wrapper so it never fights Framer's layout transforms on the card itself.
-  useEffect(() => {
-    if (!gridRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".work-card-inner",
-        { opacity: 0, y: 60, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: gridRef.current, start: "top 85%", once: true },
-        }
-      );
-    }, gridRef);
-    return () => ctx.revert();
-  }, []);
+  const count = visible.length;
+  const wraps = count >= MIN_SLOTS;
+  const step = 360 / Math.max(count, MIN_SLOTS);
+  const active = ((turn % count) + count) % count;
+
+  const go = (by: number) =>
+    setTurn((t) => (wraps ? t + by : Math.min(count - 1, Math.max(0, t + by))));
+  // shortest way round to card i
+  const goTo = (i: number) => {
+    let by = i - active;
+    if (wraps && Math.abs(by) > count / 2) by -= Math.sign(by) * count;
+    go(by);
+  };
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft") go(-1);
+  };
+  const onMove = (e: PointerEvent) => {
+    if (drag.current === null) return;
+    const dx = e.clientX - drag.current;
+    if (Math.abs(dx) < DRAG_STEP) return;
+    drag.current = e.clientX;
+    go(dx < 0 ? 1 : -1);
+  };
+  const endDrag = () => {
+    drag.current = null;
+  };
 
   return (
     <section id="work" className="container section">
@@ -69,78 +62,98 @@ export default function Work({ projects }: { projects: Project[] }) {
             <button
               key={cat}
               type="button"
-              aria-pressed={activeCategory === cat}
-              onClick={(e) => {
-                setActiveCategory(cat);
-                // on phones the strip scrolls: bring a half-hidden filter fully into view
-                e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
+              aria-pressed={category === cat}
+              onClick={() => {
+                setCategory(cat);
+                setTurn(0);
               }}
               className="work-filter"
             >
-              {activeCategory === cat && (
-                <motion.span
-                  layoutId="work-filter-pill"
-                  className="work-filter-pill"
-                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                />
-              )}
-              <span style={{ position: "relative" }}>{cat}</span>
+              {cat}
             </button>
           ))}
         </div>
       </div>
 
-      <motion.div ref={gridRef} className="work-grid" layout={!reduceMotion}>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visibleProjects.map((p) => (
-            <motion.article
+      <div
+        className="ring"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label="Projects"
+        tabIndex={0}
+        onKeyDown={onKey}
+        onPointerDown={(e) => {
+          drag.current = e.clientX;
+        }}
+        onPointerMove={onMove}
+        onPointerUp={endDrag}
+        onPointerLeave={endDrag}
+      >
+        <div
+          className="ring-spin"
+          style={{ transform: `translateZ(calc(var(--ring-r) * -1)) rotateY(${-turn * step}deg)` }}
+        >
+          {visible.map((p, i) => (
+            <article
               key={p.idx}
-              layout={!reduceMotion}
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reduceMotion ? undefined : { opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="work-card"
-              onPointerMove={trackPointer}
+              className="ring-card"
+              data-front={i === active}
+              style={{ transform: `rotateY(${i * step}deg) translateZ(var(--ring-r))` }}
+              onClick={() => i !== active && goTo(i)}
+              onFocus={() => i !== active && goTo(i)}
             >
-              <div className="work-card-inner">
-                <div className="work-card-top">
-                  <span className="work-chip mono">{p.category}</span>
-                  <span className="mono work-idx">{p.idx}</span>
-                </div>
-                {p.metric && (
-                  <div className="work-metric">
-                    {p.metric}
-                    <span className="mono">{p.metricLabel}</span>
-                  </div>
-                )}
-                <div className="work-body">
-                  <h3 className="work-title">{p.title}</h3>
-                  <p className="work-desc">{p.desc}</p>
-                </div>
-                <div className="work-foot">
-                  {p.tags.map((tag) => (
-                    <span key={tag} className="work-tag mono">
-                      {tag}
-                    </span>
-                  ))}
-                  {p.link && (
-                    <a
-                      href={p.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="work-link"
-                      aria-label={`Visit ${p.title} live`}
-                    >
-                      Visit live <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
+              <div className="work-card-top">
+                <span className="work-chip mono">{p.category}</span>
+                <span className="mono work-idx">{p.idx}</span>
               </div>
-            </motion.article>
+              {p.metric && (
+                <div className="work-metric">
+                  {p.metric}
+                  <span className="mono">{p.metricLabel}</span>
+                </div>
+              )}
+              <h3 className="work-title">{p.title}</h3>
+              <p className="work-desc">{p.desc}</p>
+              {p.parts && (
+                <ul className="ring-parts">
+                  {p.parts.map((part) => (
+                    <li key={part.name}>
+                      <strong>{part.name}</strong>
+                      <span>{part.desc}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="work-foot">
+                {p.tags.map((tag) => (
+                  <span key={tag} className="work-tag mono">
+                    {tag}
+                  </span>
+                ))}
+                {p.link && (
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work-link"
+                    aria-label={`Visit ${p.title} live`}
+                  >
+                    Visit live <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
           ))}
-        </AnimatePresence>
-      </motion.div>
+        </div>
+      </div>
+
+      <div className="ring-nav">
+        <button type="button" className="btn btn-ghost" onClick={() => go(-1)} aria-label="Previous project">←</button>
+        <span className="mono" aria-live="polite">
+          {active + 1} / {count} · {visible[active].title}
+        </span>
+        <button type="button" className="btn btn-ghost" onClick={() => go(1)} aria-label="Next project">→</button>
+      </div>
 
       <div style={{ textAlign: "center", marginTop: 36 }}>
         <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">

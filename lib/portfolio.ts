@@ -12,6 +12,8 @@ export type Project = {
   link?: string;
   metric?: string;
   metricLabel?: string;
+  /** sub-products of a grouped project, e.g. dashboard, SDK, landing page */
+  parts?: { name: string; desc: string }[];
 };
 export type Experience = {
   company: string;

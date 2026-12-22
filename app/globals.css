@@ -1285,3 +1285,97 @@ html.custom-cursor .cursor-ring {
 .cefr-step[data-on="true"] {
   color: var(--fg);
 }
+
+/* 3D project ring */
+.ring {
+  --ring-w: min(380px, 82vw);
+  --ring-r: calc(var(--ring-w) * 1.32);
+  position: relative;
+  height: 600px;
+  perspective: 1600px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  border-radius: 22px;
+}
+.ring:focus {
+  outline: none;
+}
+.ring:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.ring:active {
+  cursor: grabbing;
+}
+.ring-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-out);
+}
+.ring-card {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--ring-w) / 2);
+  width: var(--ring-w);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(160deg, color-mix(in oklch, var(--panel) 94%, var(--accent)), var(--panel) 55%);
+  backface-visibility: hidden;
+  opacity: 0.4;
+  transition: opacity 0.5s, border-color 0.5s, box-shadow 0.5s;
+}
+.ring-card[data-front="true"] {
+  opacity: 1;
+  border-color: var(--accent);
+  box-shadow: 0 30px 80px -30px var(--glow);
+}
+.ring-card[data-front="false"] a {
+  pointer-events: none;
+}
+.ring-card .work-foot {
+  margin-top: auto;
+}
+.ring-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ring-parts li {
+  display: grid;
+  padding: 8px 12px;
+  border-left: 2px solid var(--accent);
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--fg) 5%, transparent);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+.ring-parts span {
+  color: var(--muted);
+}
+.ring-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  text-align: center;
+  font-size: var(--text-sm);
+}
+.tree-card,
+.hero-stat {
+  transition: transform 0.25s var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-spin {
+    transition: none;
+  }
+}

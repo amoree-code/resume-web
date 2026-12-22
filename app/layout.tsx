@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import SmoothScroll from './components/smooth-scroll';
-import ParticleField from './components/particle-field';
+import Scene3D from './components/scene-3d-lazy';
+import Tilt from './components/tilt';
 import Cursor from './components/cursor';
 import ScrollProgress from './components/scroll-progress';
 import Magnetic from './components/magnetic';
@@ -94,15 +95,17 @@ export default function RootLayout({
         <ScrollProgress />
         <Magnetic />
         <Cursor />
+        <Tilt />
         <div
           aria-hidden="true"
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: -1,
+            pointerEvents: 'none',
           }}
         >
-          <ParticleField />
+          <Scene3D />
         </div>
         {children}
       </body>
