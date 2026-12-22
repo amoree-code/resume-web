@@ -204,7 +204,8 @@ export class TileField {
           tmpA.y += Math.sin(a) * air * 1.6;
           tmpA.z += (rnd - 0.6) * air * 6;
           qa.multiply(qt.setFromAxisAngle(axis.set(Math.cos(a), Math.sin(a), 0.3).normalize(), e * Math.PI * 2));
-          size *= 1 - air * 0.25;
+          // phones have no empty side to fly through, so tiles shrink as they pass the text
+          size *= 1 - air * (this.compact ? 0.68 : 0.25);
         }
       }
 
