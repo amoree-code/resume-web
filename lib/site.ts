@@ -4,7 +4,7 @@
 export const SITE_URL = 'https://cv-ameer.vercel.app';
 
 // Bump when the page content changes — drives sitemap <lastmod> and ProfilePage dateModified.
-export const LAST_UPDATED = '2026-11-15';
+export const LAST_UPDATED = '2026-12-22';
 
 // Verified profiles only.
 export const PROFILES = {
@@ -14,8 +14,20 @@ export const PROFILES = {
 
 export const PERSON = {
   name: 'Ameer Abdulkareem Jabbar Lami',
-  // Genuine spellings and shortenings of the same name only.
-  alternateName: ['Ameer Abdulkareem Lami', 'Ameer Jabbar Lami', 'Amir Abdulkarim Jabbar'],
+  nameAr: 'أمير عبدالكريم جبار لامي',
+  nameArShort: 'أمير عبدالكريم',
+  // The same name shortened, and in Arabic with and without the hamza and the space.
+  alternateName: [
+    'Ameer Abdulkareem',
+    'Ameer Abdulkareem Lami',
+    'Ameer Jabbar Lami',
+    'Ameer Lami',
+    'أمير عبدالكريم جبار لامي',
+    'أمير عبد الكريم جبار لامي',
+    'امير عبدالكريم جبار لامي',
+    'أمير عبدالكريم',
+    'امير عبد الكريم',
+  ],
   jobTitle: 'Front-End Specialized Full-Stack Developer',
   shortTitle: 'Full-Stack Developer',
   city: 'Baghdad',
@@ -48,9 +60,23 @@ export const PERSON = {
   ],
 } as const;
 
-export const SITE_TITLE = `${PERSON.name} | ${PERSON.shortTitle}`;
-export const SITE_DESCRIPTION =
-  'Ameer Abdulkareem Jabbar Lami is a front-end specialized full-stack developer in Baghdad, Iraq, building React, Next.js and TypeScript dashboards for government platforms and real-time SaaS.';
+// The page is in English; Arabic appears only here, so a search in either language finds the same page.
+export const SITE_TITLE = `${PERSON.name} (${PERSON.nameArShort}) | ${PERSON.shortTitle}`;
+export const SITE_DESCRIPTION_EN =
+  'Ameer Abdulkareem Jabbar Lami, front-end specialized full-stack developer in Baghdad, Iraq: React, Next.js and TypeScript.';
+export const SITE_DESCRIPTION_AR = 'أمير عبدالكريم جبار لامي، مطور ويب متكامل في بغداد، العراق.';
+export const SITE_DESCRIPTION = `${SITE_DESCRIPTION_EN} ${SITE_DESCRIPTION_AR}`;
+export const SEARCH_TERMS = [
+  PERSON.name,
+  ...PERSON.alternateName,
+  'full-stack developer Baghdad',
+  'front-end developer Iraq',
+  'React developer Iraq',
+  'Next.js developer Baghdad',
+  'مطور ويب بغداد',
+  'مبرمج مواقع العراق',
+  'مطور واجهات أمامية',
+];
 
 export const IDS = {
   person: `${SITE_URL}/#person`,

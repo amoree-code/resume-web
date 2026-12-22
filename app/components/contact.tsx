@@ -1,77 +1,36 @@
-"use client";
+import SectionMark from './section-mark';
+import SplitReveal from './split-reveal';
+import Words from './words';
+import { CONTACT_LINKS } from '@/lib/contact';
 
-import { motion, useReducedMotion } from "framer-motion";
-import Reveal from "./reveal";
-import SplitReveal from "./split-reveal";
-import { CONTACT_LINKS } from "@/lib/contact";
+const href = (label: string) => CONTACT_LINKS.find((l) => l.label === label)!.href;
+const EMAIL = href('Email');
 
-const emailLink = CONTACT_LINKS.find((l) => l.label === "Email")!;
-const githubLink = CONTACT_LINKS.find((l) => l.label === "GitHub")!;
-const linkedinLink = CONTACT_LINKS.find((l) => l.label === "LinkedIn")!;
-const phoneLink = CONTACT_LINKS.find((l) => l.label === "Phone")!;
+const LINKS = [
+  { label: 'GitHub', href: href('GitHub') },
+  { label: 'LinkedIn', href: href('LinkedIn') },
+  { label: 'WhatsApp', href: 'https://wa.me/9647777665783' },
+  { label: '+964 777 766 5783', href: href('Phone') },
+];
 
-const SPRING = { type: "spring" as const, stiffness: 300, damping: 20 };
-
+/** The page ends at the gate, with the invitation in its opening. */
 export default function Contact() {
-  const reduceMotion = useReducedMotion();
-  const hover = reduceMotion ? undefined : { y: -2 };
-  const tap = reduceMotion ? undefined : { scale: 0.97 };
-
-  const secondary = [
-    { label: "GitHub ↗", href: githubLink.href, external: true },
-    { label: "LinkedIn ↗", href: linkedinLink.href, external: true },
-    { label: "WhatsApp ↗", href: "https://wa.me/9647777665783", external: true },
-    { label: "+964 777 766 5783", href: phoneLink.href, external: false },
-  ];
-
   return (
-    <section id="contact" className="container section">
-      <Reveal>
-        <div className="contact-card">
-          <div className="contact-glow" aria-hidden="true" />
-          <div style={{ position: "relative" }}>
-            <p className="eyebrow" style={{ margin: "0 0 8px" }}>05 — Contact</p>
-            <p className="mono contact-prompt">
-              $ <span style={{ color: "var(--accent)" }}>./say-hello.sh</span>
-              <span className="contact-caret" aria-hidden="true">▊</span>
-            </p>
-            <SplitReveal className="section-title" text="Let's build *something.*" />
-            <p className="lead" style={{ margin: "18px auto 32px" }}>
-              Open to front-end and full-stack roles, remote or on-site. Reach
-              out and I&apos;ll get back within a day.
-            </p>
-            <motion.a
-              href={emailLink.href}
-              className="btn btn-primary contact-email"
-              data-magnetic
-              whileHover={hover}
-              whileTap={tap}
-              transition={SPRING}
-            >
-              {emailLink.href.replace("mailto:", "")}
-            </motion.a>
-          </div>
+    <section id="contact" className="contact" data-scene="gate">
+      <div className="contact-gate" data-box>
+        <div className="contact-opening">
+          <SectionMark no={6} label="Contact" />
+          <SplitReveal className="title" text="Let's work *together*" />
+          <p><Words text="Open to front-end and full stack roles, remote or on-site. Send me a message and I will reply within a day." /></p>
+          <a href={EMAIL} className="btn btn-gold contact-email" data-magnetic>{EMAIL.replace('mailto:', '')}</a>
+          <nav id="keep-in-touch" aria-label="Other contact links" className="contact-links">
+            {LINKS.map((l) => (
+              <a key={l.label} className="textlink" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noreferrer' : undefined}>{l.label}</a>
+            ))}
+          </nav>
+          <p className="contact-sign">© 2026 Ameer Abdulkareem Jabbar Lami</p>
         </div>
-      </Reveal>
-
-      <Reveal>
-        <nav id="keep-in-touch" aria-label="Other contact links" className="contact-links">
-          {secondary.map((l) => (
-            <motion.a
-              key={l.label}
-              className="navlink"
-              href={l.href}
-              target={l.external ? "_blank" : undefined}
-              rel={l.external ? "noreferrer" : undefined}
-              whileHover={hover}
-              whileTap={tap}
-              transition={SPRING}
-            >
-              {l.label}
-            </motion.a>
-          ))}
-        </nav>
-      </Reveal>
+      </div>
     </section>
   );
 }

@@ -1,104 +1,70 @@
-"use client";
+'use client';
 
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Reveal from "./reveal";
-import SplitReveal from "./split-reveal";
-import type { Service } from "@/lib/portfolio";
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SplitReveal from './split-reveal';
+import SectionMark from './section-mark';
+import Star from './star';
+import Words from './words';
+import { dwell, reducedMotion, scrollToStep } from '@/lib/stage';
+import type { Service } from '@/lib/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const GLAZES = ['gold', 'turquoise', 'cream', 'cobalt'];
+
+/** Services on a four-sided drum that keeps turning; the tiles behind it act each one out. */
 export default function About({ services }: { services: Service[] }) {
-  const reduceMotion = useReducedMotion();
-  const listRef = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const drum = useRef<HTMLDivElement>(null);
+  const [face, setFace] = useState(0);
+  const n = services.length;
 
   useEffect(() => {
-    if (!listRef.current) return;
-    const reduceMotionMq = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    if (reducedMotion()) return;
     const ctx = gsap.context(() => {
-      const rows = gsap.utils.toArray<HTMLElement>(".service-row");
-      rows.forEach((row) => {
-        const num = row.querySelector(".service-num");
-        const content = row.querySelector(".service-content");
-        const line = row.querySelector(".service-line");
-        if (!num || !content) return;
-        if (reduceMotionMq) {
-          gsap.set([num, content], { opacity: 1, x: 0, scale: 1 });
-          return;
-        }
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: row,
-              start: "top 85%",
-              end: "top 45%",
-              scrub: 0.6,
-            },
-          })
-          .fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: "none" })
-          .fromTo(
-            num,
-            { opacity: 0, scale: 0.6, x: -20 },
-            { opacity: 1, scale: 1, x: 0, ease: "power2.out" },
-            "<"
-          )
-          .fromTo(
-            content,
-            { opacity: 0, x: 40 },
-            { opacity: 1, x: 0, ease: "power2.out" },
-            "<"
-          );
+      ScrollTrigger.create({
+        trigger: section.current,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: (st) => {
+          const at = dwell(st.progress * (n - 1));
+          drum.current?.style.setProperty('--turn', `${at * 90}deg`);
+          setFace(Math.round(at));
+        },
       });
-    }, listRef);
+    }, section);
     return () => ctx.revert();
-  }, []);
+  }, [n]);
 
   return (
-    <section id="about" className="container section">
-      <div className="section-head">
-        <div>
-          <p className="eyebrow" style={{ margin: "0 0 12px" }}>01 — What I do</p>
-          <SplitReveal className="section-title" text="Interfaces that *hold up.*" />
-        </div>
-      </div>
-
-      <Reveal>
-        <div className="lead" style={{ marginBottom: "clamp(32px, 5vw, 56px)" }}>
-          <p style={{ margin: "0 0 16px" }}>
-            I care about interfaces that feel effortless — clean, fast, and
-            easy to use — and I&apos;m just as comfortable across the full
-            stack, taking a product from idea to something real people use.
-          </p>
-          <p style={{ margin: 0 }}>
-            I&apos;ve built government platforms handling{" "}
-            <span style={{ color: "var(--fg)" }}>1.5M+ records</span>, an
-            embedded SaaS used across{" "}
-            <span style={{ color: "var(--fg)" }}>10+ production platforms</span>
-            , and real-time systems serving hundreds of thousands of people.
-          </p>
-        </div>
-      </Reveal>
-
-      <div ref={listRef}>
-        {services.map((service, i) => (
-          <motion.div
-            key={service.title}
-            className="service-row"
-            whileHover={reduceMotion ? undefined : { x: 6 }}
-            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          >
-            <span className="service-line" aria-hidden="true" />
-            <div className="service-num">{String(i + 1).padStart(2, "0")}</div>
-            <div className="service-content">
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-desc">{service.description}</p>
+    <section id="about" ref={section} className="about" data-scene="chart pulse solve mirror frame stack" style={{ '--n': n } as React.CSSProperties}>
+      <div className="about-stage wrap">
+        <div className="about-copy">
+          <div>
+            <SectionMark no={1} label="Services" />
+            <SplitReveal className="title" text="What I *do*" />
+          </div>
+          <div className="drum">
+            <div ref={drum} className="drum-turn">
+              {services.map((s, i) => (
+                <article key={s.title} data-on={face === i} data-near={Math.abs(face - i) < 2} className={`drum-face glaze-${GLAZES[i % 4]}`} style={{ '--i': i } as React.CSSProperties}>
+                  <h3><Words by="letter" when="parent" text={s.title} /></h3>
+                  <p><Words when="parent" delay={0.15} text={s.description} /></p>
+                </article>
+              ))}
             </div>
-          </motion.div>
-        ))}
+          </div>
+          <div className="steps" role="group" aria-label="Services">
+            {services.map((s, i) => (
+              <button key={s.title} type="button" aria-label={s.title} aria-current={face === i ? 'true' : undefined} onClick={() => section.current && scrollToStep(section.current, i, n)}>
+                <Star size={22} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="about-box" data-box aria-hidden="true" />
       </div>
     </section>
   );

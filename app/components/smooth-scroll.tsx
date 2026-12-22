@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -32,6 +33,31 @@ export default function SmoothScroll() {
       gsap.ticker.remove(update);
     };
   }, []);
+
+  // a new page starts at its top or at its #section; back and forward keep the browser's place
+  const pathname = usePathname();
+  const last = useRef(pathname);
+  const popped = useRef(false);
+  useEffect(() => {
+    const onPop = () => { popped.current = true; };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    if (last.current === pathname) return;
+    last.current = pathname;
+    const lenis = window.__lenis;
+    lenis?.resize();
+    ScrollTrigger.refresh();
+    if (popped.current) {
+      popped.current = false;
+      return;
+    }
+    const target = document.getElementById(window.location.hash.slice(1));
+    const top = target ? target.getBoundingClientRect().top + window.scrollY : 0;
+    if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+    else window.scrollTo(0, top);
+  }, [pathname]);
 
   return null;
 }

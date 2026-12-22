@@ -1,5 +1,5 @@
-import type { PortfolioData } from '@/lib/portfolio';
-import { IDS, LAST_UPDATED, PERSON, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
+import type { PortfolioData, Project } from '@/lib/portfolio';
+import { IDS, LAST_UPDATED, PERSON, SITE_DESCRIPTION, SITE_DESCRIPTION_AR, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 // Schema.org graph for the home page: ProfilePage → Person, inside the WebSite.
 // Every fact comes from lib/site.ts or data/portfolio.json — nothing here is invented.
@@ -11,8 +11,14 @@ export function buildJsonLd(data: PortfolioData) {
     '@id': IDS.person,
     name: PERSON.name,
     alternateName: PERSON.alternateName,
+    givenName: 'Ameer',
+    familyName: 'Lami',
+    image: `${SITE_URL}/opengraph-image`,
     jobTitle: PERSON.jobTitle,
-    description: data.summary,
+    description: [
+      { '@value': data.summary, '@language': 'en' },
+      { '@value': SITE_DESCRIPTION_AR, '@language': 'ar' },
+    ],
     url: SITE_URL,
     mainEntityOfPage: { '@id': IDS.profilePage },
     email: `mailto:${PERSON.email}`,
@@ -45,6 +51,7 @@ export function buildJsonLd(data: PortfolioData) {
         '@id': IDS.website,
         url: SITE_URL,
         name: PERSON.name,
+        alternateName: PERSON.nameAr,
         description: SITE_DESCRIPTION,
         inLanguage: 'en',
         publisher: { '@id': IDS.person },
@@ -63,6 +70,24 @@ export function buildJsonLd(data: PortfolioData) {
         primaryImageOfPage: `${SITE_URL}/opengraph-image`,
       },
       person,
+    ],
+  };
+}
+
+/** A project page: the work, its author, and the way back home. */
+export function buildProjectJsonLd(p: Project) {
+  const url = `${SITE_URL}/projects/${p.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'CreativeWork', '@id': `${url}#work`, url, name: p.title, description: p.desc, keywords: p.tags.join(', '), creator: { '@id': IDS.person, '@type': 'Person', name: PERSON.name } },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: PERSON.name, item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: p.title, item: url },
+        ],
+      },
     ],
   };
 }

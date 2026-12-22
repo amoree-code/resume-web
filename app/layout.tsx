@@ -1,35 +1,28 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Rakkas, Readex_Pro } from 'next/font/google';
 import SmoothScroll from './components/smooth-scroll';
-import ParticleField from './components/particle-field';
-import Cursor from './components/cursor';
-import ScrollProgress from './components/scroll-progress';
+import Scene3D from './components/scene-3d-lazy';
 import Magnetic from './components/magnetic';
-import { PERSON, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
+import Cursor from './components/cursor';
+import { PERSON, SEARCH_TERMS, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const geist = Geist({
-  variable: '--font-geist',
-  subsets: ['latin'],
-});
-
-// Display face: headings and the italic accent words.
-const instrumentSerif = Instrument_Serif({
-  variable: '--font-instrument',
+// Both faces carry Latin and Arabic, so an Arabic version needs no second pairing.
+const rakkas = Rakkas({
+  variable: '--font-rakkas',
   weight: '400',
-  style: ['normal', 'italic'],
   subsets: ['latin'],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-jetbrains',
+const readex = Readex_Pro({
+  variable: '--font-readex',
   subsets: ['latin'],
 });
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1a181b',
+  themeColor: '#0a1a5c',
 };
 
 // Search-console ownership tokens come from the environment (set in Vercel), never the repo.
@@ -44,6 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  keywords: SEARCH_TERMS,
   applicationName: PERSON.name,
   authors: [{ name: PERSON.name, url: SITE_URL }],
   creator: PERSON.name,
@@ -60,6 +54,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     siteName: PERSON.name,
     locale: 'en_US',
+    alternateLocale: 'ar_IQ',
   },
   twitter: {
     card: 'summary_large_image',
@@ -79,7 +74,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geist.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${rakkas.variable} ${readex.variable}`}
     >
       <head>
         {/* before first paint: mark JS on (for entrance guards) and apply the saved / system theme */}
@@ -91,20 +86,20 @@ export default function RootLayout({
       </head>
       <body className="min-h-full">
         <SmoothScroll />
-        <ScrollProgress />
         <Magnetic />
-        <Cursor />
         <div
           aria-hidden="true"
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: -1,
+            pointerEvents: 'none',
           }}
         >
-          <ParticleField />
+          <Scene3D />
         </div>
         {children}
+        <Cursor />
       </body>
     </html>
   );

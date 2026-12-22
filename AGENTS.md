@@ -21,12 +21,16 @@ Personal portfolio/resume site for Ameer Abdulkareem Jabbar Lami (front-end deve
 
 ## Architecture
 
-- Entry point: `app/page.tsx` — composes all page sections in order: Header, Hero, About, Workspace, Work, Experience, Contact, Footer.
+- Entry point: `app/page.tsx` — composes all page sections in order: Header, Hero, About, Languages (skills), Experience, Work, Education, Contact.
+- `app/projects/[slug]/page.tsx` — one static page per project, from the `slug`, `links`, `highlights` and `parts` in the data file. Its tile shapes are in `lib/project-scenes.ts`; add an entry there for every new project.
+- The page is English only. Arabic (name, description, search terms) lives in `lib/site.ts` and goes only into metadata, JSON-LD and llms.txt.
+- `app/components/cursor.tsx` — the star cursor. Mouse only, off with reduced motion. `data-cursor="Word"` on a link shows that word beside it.
+- Project order is fixed by `kind`: groups, then dashboards, then landing pages. The paper resume (`resume-peper`) uses the same names and order.
 - `app/layout.tsx` — root shell: loads Merienda font, mounts global `SmoothScroll`, `Cursor`, and background `ParticleField` (three.js), sets SEO metadata/OpenGraph.
 - `data/portfolio.json` — single source of truth for content (stats, skillGroups, projects, experience). Edit this to change resume content, not the components.
 - `lib/portfolio.ts` — typed accessor (`getPortfolioData`) over `data/portfolio.json`; types (`Stat`, `Project`, `Experience`, etc.) defined here.
 - `app/api/portfolio/route.ts` — GET endpoint exposing the same JSON, `revalidate = 3600`.
-- `app/components/` — one file per page section/effect (`hero.tsx`, `work.tsx`, `experience.tsx`, `cube-scene.tsx` + `cube-scene-lazy.tsx` for the 3D piece, `particle-field.tsx`, `parallax.tsx`, `reveal.tsx`/`hero-reveal.tsx` for scroll animations).
+- `app/components/` — one file per page section (`hero.tsx`, `about.tsx`, `languages.tsx`, `experience.tsx`, `work.tsx`, `education.tsx`, `contact.tsx`) plus the tile canvas (`scene-3d.tsx`, loaded by `scene-3d-lazy.tsx`). Shapes and scroll maths are in `lib/formations.ts`, `lib/tile-field.ts`, `lib/stage.ts`; rules in `DESIGN.md`.
 - 3D/animation stack: `three` + `@react-three/fiber` + `@react-three/drei` for WebGL scenes, `gsap`/`framer-motion`/`lenis` for scroll and motion effects.
 
 ## Conventions

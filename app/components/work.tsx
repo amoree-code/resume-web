@@ -1,151 +1,117 @@
-"use client";
+'use client';
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitReveal from "./split-reveal";
-import type { Project } from "@/lib/portfolio";
-import { RESUME_URL } from "@/lib/contact";
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Link from 'next/link';
+import SplitReveal from './split-reveal';
+import Words from './words';
+import { clamp01, dwell, reducedMotion, scrollToStep } from '@/lib/stage';
+import { KIND_LABELS, partSlug, type Project } from '@/lib/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Spotlight follows the pointer: the card's ::before reads --mx / --my.
-function trackPointer(e: PointerEvent<HTMLElement>) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-}
+const GLAZES = ['gold', 'turquoise', 'cream'];
 
+/** Projects hang one behind another in a tiled passage; scrolling flies through them. */
 export default function Work({ projects }: { projects: Project[] }) {
-  const reduceMotion = useReducedMotion();
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [activeCategory, setActiveCategory] = useState("All");
+  const section = useRef<HTMLElement>(null);
+  const cards = useRef<(HTMLElement | null)[]>([]);
+  const [at, setAt] = useState(0);
+  const n = projects.length;
 
-  const categories = useMemo(
-    () => ["All", ...Array.from(new Set(projects.map((p) => p.category)))],
-    [projects]
-  );
-  const visibleProjects = useMemo(
-    () =>
-      activeCategory === "All"
-        ? projects
-        : projects.filter((p) => p.category === activeCategory),
-    [projects, activeCategory]
-  );
-
-  // First reveal on scroll: card contents rise in a stagger. GSAP drives the inner
-  // wrapper so it never fights Framer's layout transforms on the card itself.
   useEffect(() => {
-    if (!gridRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".work-card-inner",
-        { opacity: 0, y: 60, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: gridRef.current, start: "top 85%", once: true },
-        }
-      );
-    }, gridRef);
-    return () => ctx.revert();
-  }, []);
+    if (reducedMotion()) return;
+    const fly = (progress: number) => {
+      const pos = dwell(progress * (n - 1));
+      cards.current.forEach((card, i) => {
+        if (!card) return;
+        const d = i - pos;
+        const side = i % 2 ? 1 : -1;
+        const ahead = Math.max(0, d);
+        const gone = Math.max(0, -d);
+        // slabs with sub-products leave gaps, so the next one waits until the move starts
+        const wait = projects[i - 1]?.parts ? 0.7 : 1;
+        const shown = d >= 0 ? 1 - clamp01((d - wait) / 0.25) : 1 - clamp01((gone - 0.55) / 0.1);
+        card.style.transform = `translate3d(${side * (Math.min(ahead, 1) * 34 + gone * 105)}vw, ${-ahead * 7}vh, ${-ahead * 1150 + gone * 880}px) rotateY(${-side * Math.min(ahead, 1) * 28 + side * gone * 34}deg)`;
+        card.style.opacity = `${shown}`;
+        card.style.visibility = shown > 0.01 ? 'visible' : 'hidden';
+        card.style.zIndex = `${n - i}`;
+        card.style.setProperty('--open', `${clamp01(1 - Math.abs(d) * 2)}`);
+        card.dataset.current = `${Math.abs(d) < 0.5}`;
+      });
+      setAt(Math.round(pos));
+    };
+    fly(0);
+    const st = ScrollTrigger.create({
+      trigger: section.current,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => fly(self.progress),
+      onRefresh: (self) => fly(self.progress),
+    });
+    return () => st.kill();
+  }, [n, projects]);
+
+  const go = (i: number) => {
+    if (section.current && !reducedMotion()) scrollToStep(section.current, Math.min(n - 1, Math.max(0, i)), n);
+  };
 
   return (
-    <section id="work" className="container section">
-      <div className="section-head">
-        <div>
-          <p className="eyebrow" style={{ margin: "0 0 12px" }}>03 — Selected work</p>
-          <SplitReveal className="section-title" text="Real scale, *real users.*" />
+    <section
+      id="work"
+      ref={section}
+      className="work"
+      data-scene="tunnel"
+      style={{ '--n': n } as React.CSSProperties}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') go(at + 1);
+        if (e.key === 'ArrowLeft') go(at - 1);
+      }}
+    >
+      <div className="work-stage" data-box>
+        <div className="work-title">
+          <span className="mark-no" aria-hidden="true">04</span>
+          <span className="mark-line" aria-hidden="true" />
+          <SplitReveal text="Selected *projects*" />
         </div>
-        <div className="work-filters" role="group" aria-label="Filter projects">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              aria-pressed={activeCategory === cat}
-              onClick={(e) => {
-                setActiveCategory(cat);
-                // on phones the strip scrolls: bring a half-hidden filter fully into view
-                e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
-              }}
-              className="work-filter"
-            >
-              {activeCategory === cat && (
-                <motion.span
-                  layoutId="work-filter-pill"
-                  className="work-filter-pill"
-                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                />
-              )}
-              <span style={{ position: "relative" }}>{cat}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <motion.div ref={gridRef} className="work-grid" layout={!reduceMotion}>
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visibleProjects.map((p) => (
-            <motion.article
-              key={p.idx}
-              layout={!reduceMotion}
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reduceMotion ? undefined : { opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="work-card"
-              onPointerMove={trackPointer}
-            >
-              <div className="work-card-inner">
-                <div className="work-card-top">
-                  <span className="work-chip mono">{p.category}</span>
-                  <span className="mono work-idx">{p.idx}</span>
-                </div>
-                {p.metric && (
-                  <div className="work-metric">
-                    {p.metric}
-                    <span className="mono">{p.metricLabel}</span>
-                  </div>
-                )}
-                <div className="work-body">
-                  <h3 className="work-title">{p.title}</h3>
-                  <p className="work-desc">{p.desc}</p>
-                </div>
-                <div className="work-foot">
-                  {p.tags.map((tag) => (
-                    <span key={tag} className="work-tag mono">
-                      {tag}
-                    </span>
+        <div className="fly">
+          {projects.map((p, i) => (
+            <article key={p.idx} ref={(el) => { cards.current[i] = el; }} className={`fly-card glaze-${GLAZES[i % 3]}`} data-parts={!!p.parts}>
+              <div className="fly-main slab">
+                <h3><Words by="letter" when="parent" text={p.title} /></h3>
+                <p className="fly-desc"><Words when="parent" delay={0.15} text={p.desc} /></p>
+                {p.metric && <p className="fly-metric"><strong>{p.metric}</strong> {p.metricLabel}</p>}
+                <p className="fly-tags"><Words when="parent" delay={0.3} text={p.tags.join(', ')} /></p>
+                <p className="fly-links">
+                  <Link className="fly-open" data-cursor="View" href={`/projects/${p.slug}`} aria-label={`${p.title}: full details`}>Full details</Link>
+                  {p.links?.map((l) => (
+                    <a key={l.href} className="fly-link" href={l.href} target="_blank" rel="noreferrer" aria-label={`${p.title}: ${l.label}`}>{l.label}</a>
                   ))}
-                  {p.link && (
-                    <a
-                      href={p.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="work-link"
-                      aria-label={`Visit ${p.title} live`}
-                    >
-                      Visit live <span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </div>
+                </p>
               </div>
-            </motion.article>
+              {p.parts && (
+                <ul className="fly-parts">
+                  {p.parts.map((part, k) => (
+                    <li key={part.name} className="slab" style={{ '--k': k } as React.CSSProperties}>
+                      <h4><Link href={`/projects/${p.slug}#${partSlug(part.name)}`}><Words by="letter" when="parent" delay={0.2 + k * 0.15} text={part.name} /></Link></h4>
+                      <p><Words when="parent" delay={0.35 + k * 0.15} text={part.desc} /></p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </article>
           ))}
-        </AnimatePresence>
-      </motion.div>
-
-      <div style={{ textAlign: "center", marginTop: 36 }}>
-        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-          Full project history in the resume →
-        </a>
+        </div>
+        <div className="work-nav" role="group" aria-label="Projects">
+          <button type="button" className="work-arrow" aria-label="Previous project" disabled={at === 0} onClick={() => go(at - 1)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <p className="work-count" aria-live="polite"><span className="work-kind">{KIND_LABELS[projects[at].kind]}</span> {at + 1} / {n}</p>
+          <button type="button" className="work-arrow" aria-label="Next project" disabled={at === n - 1} onClick={() => go(at + 1)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+        </div>
       </div>
     </section>
   );
