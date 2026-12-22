@@ -8,14 +8,14 @@ import type { Stat } from '@/lib/portfolio';
 
 const HERO_LINKS = CONTACT_LINKS.filter((l) => l.label !== 'Phone');
 
-export default function Hero({ stats }: { stats: Stat[] }) {
+export default function Hero({ stats, summary }: { stats: Stat[]; summary: string }) {
   return (
     <section id="top" className="hero" data-scene="wall">
       <div className="hero-wall" data-box aria-hidden="true" />
       <div className="wrap hero-inner">
         <HeroTitle />
         <p className="hero-lead">
-          <Words delay={1.1} text="Front-end-focused Full Stack Developer with 2 years of experience in React, Next.js and TypeScript. I build multilingual dashboards and real-time products, designed for scale and made to be easy to use." />
+          <Words delay={1.1} text={summary} />
         </p>
         <div className="hero-actions rise" style={{ '--d': '1.5s' } as React.CSSProperties}>
           <Link href="/#work" className="btn btn-gold" data-magnetic>View projects</Link>

@@ -445,9 +445,10 @@ html.star-cursor .cursor[data-seen="true"] { opacity: 1; }
   :root { --t-hero: clamp(2.6rem, 9.2svh, 4.6rem); }
   .hero-inner { padding-block: 74px 84px; }
   .hero-name { margin-bottom: 0.6em; }
-  .hero-lead { margin-top: 1rem; }
-  .hero-actions { margin-top: 1.4rem; }
-  .hero-stats { margin-top: 1.6rem; }
+  .hero-lead { max-width: min(38em, 44vw); margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.5; }
+  .hero-actions { margin-top: 1.1rem; }
+  .hero-stats { margin-top: 1.1rem; }
+  .hero-status { margin-top: 0.8rem; }
   .fly-main { padding: 24px 30px; }
   .fly-main h3 { font-size: 2.5rem; }
   .fly-desc { margin-top: 0.7rem; font-size: 0.98rem; line-height: 1.5; }

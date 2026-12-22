@@ -21,7 +21,7 @@ export default function Home() {
       />
       <Header />
       <main id="main">
-        <Hero stats={stats} />
+        <Hero stats={stats} summary={data.summary} />
         <About services={services} />
         <Languages skillGroups={skillGroups} />
         <Experience experience={experience} />
