@@ -123,128 +123,6 @@
     {
       "idx": "PRJ-01",
       "kind": "group",
-      "title": "Technical Support System",
-      "category": "SaaS",
-      "desc": "Real-time Customer Communication Platform: live chat and ticketing between customers and support teams.",
-      "tags": [
-        "React",
-        "TypeScript",
-        "WebSocket",
-        "Next.js",
-        "i18n"
-      ],
-      "metric": "10+",
-      "metricLabel": "production platforms",
-      "slug": "technical-support-system",
-      "context": "StarSphere",
-      "parts": [
-        {
-          "name": "Agent Dashboard",
-          "desc": "Live chat and ticketing for hundreds of daily tickets, in 4 languages.",
-          "tags": [
-            "React",
-            "TanStack Router & Query",
-            "WebSocket",
-            "shadcn/ui"
-          ],
-          "highlights": [
-            "Live chat between customers and agents over WebSocket, with typing indicators and recovery after a lost connection",
-            "Ticketing for hundreds of support tickets a day",
-            "Integrated into 10+ production platforms",
-            "Arabic, English, Sorani and Kurmanji, in both reading directions"
-          ]
-        },
-        {
-          "name": "Web SDK",
-          "desc": "Embeddable TypeScript chat widget isolated in Shadow DOM.",
-          "tags": [
-            "TypeScript",
-            "Preact",
-            "Shadow DOM",
-            "WebSocket"
-          ],
-          "highlights": [
-            "A support chat for any website, isolated in Shadow DOM so styles never leak in or out",
-            "Self-service answers, ticket creation, live chat and a rating when the ticket closes",
-            "Photo and file sharing inside the conversation",
-            "Designed for npm and CDN delivery"
-          ]
-        },
-        {
-          "name": "Landing Page",
-          "desc": "Product site in Next.js with pricing and book-a-demo.",
-          "tags": [
-            "Next.js",
-            "Tailwind CSS",
-            "shadcn/ui"
-          ],
-          "highlights": [
-            "Product site with pricing and a book-a-demo flow",
-            "Arabic and English content with full right-to-left layout",
-            "Built from the design file to responsive components"
-          ]
-        }
-      ]
-    },
-    {
-      "idx": "PRJ-02",
-      "kind": "group",
-      "title": "Riyada",
-      "category": "Gov",
-      "desc": "The platform of the Entrepreneurship Directorate: one admin dashboard and one public site.",
-      "tags": [
-        "React",
-        "Vite",
-        "Next.js",
-        "Permissions",
-        "ar/en"
-      ],
-      "metric": "500K+",
-      "metricLabel": "users",
-      "slug": "riyada",
-      "context": "StarSphere",
-      "links": [
-        {
-          "label": "Visit Riyada",
-          "href": "https://riyada.iq/en"
-        }
-      ],
-      "parts": [
-        {
-          "name": "Admin Dashboard",
-          "desc": "500,000+ users, dynamic roles across 15+ permission levels.",
-          "tags": [
-            "React",
-            "Vite",
-            "React Query",
-            "Charts"
-          ],
-          "highlights": [
-            "Manages data for 500,000+ users",
-            "Dynamic roles across 15+ permission levels",
-            "Students, trainers, centers, groups, news and notifications in one panel",
-            "Filters, charts and Excel export for daily reporting"
-          ]
-        },
-        {
-          "name": "Landing Page",
-          "desc": "Public site in Next.js, Arabic and English.",
-          "tags": [
-            "Next.js",
-            "i18n"
-          ],
-          "link": "https://riyada.iq/en",
-          "highlights": [
-            "Public site of the platform, in Arabic and English",
-            "News, articles, gallery and partner pages",
-            "Contact and submission forms connected to the API"
-          ]
-        }
-      ]
-    },
-    {
-      "idx": "PRJ-03",
-      "kind": "group",
       "title": "Ocean",
       "slug": "ocean",
       "category": "Open source",
@@ -311,6 +189,128 @@
       ]
     },
     {
+      "idx": "PRJ-02",
+      "kind": "group",
+      "title": "Technical Support System",
+      "category": "SaaS",
+      "desc": "Real-time Customer Communication Platform: live chat and ticketing between customers and support teams.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "WebSocket",
+        "Next.js",
+        "i18n"
+      ],
+      "metric": "10+",
+      "metricLabel": "production platforms",
+      "slug": "technical-support-system",
+      "context": "StarSphere",
+      "parts": [
+        {
+          "name": "Agent Dashboard",
+          "desc": "Live chat and ticketing for hundreds of daily tickets, in 4 languages.",
+          "tags": [
+            "React",
+            "TanStack Router & Query",
+            "WebSocket",
+            "shadcn/ui"
+          ],
+          "highlights": [
+            "Live chat between customers and agents over WebSocket, with typing indicators and recovery after a lost connection",
+            "Ticketing for hundreds of support tickets a day",
+            "Integrated into 10+ production platforms",
+            "Arabic, English, Sorani and Kurmanji, in both reading directions"
+          ]
+        },
+        {
+          "name": "Web SDK",
+          "desc": "Embeddable TypeScript chat widget isolated in Shadow DOM.",
+          "tags": [
+            "TypeScript",
+            "Preact",
+            "Shadow DOM",
+            "WebSocket"
+          ],
+          "highlights": [
+            "A support chat for any website, isolated in Shadow DOM so styles never leak in or out",
+            "Self-service answers, ticket creation, live chat and a rating when the ticket closes",
+            "Photo and file sharing inside the conversation",
+            "Designed for npm and CDN delivery"
+          ]
+        },
+        {
+          "name": "Landing Page",
+          "desc": "Product site in Next.js with pricing and book-a-demo.",
+          "tags": [
+            "Next.js",
+            "Tailwind CSS",
+            "shadcn/ui"
+          ],
+          "highlights": [
+            "Product site with pricing and a book-a-demo flow",
+            "Arabic and English content with full right-to-left layout",
+            "Built from the design file to responsive components"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": "PRJ-03",
+      "kind": "group",
+      "title": "Riyada",
+      "category": "Gov",
+      "desc": "The platform of the Entrepreneurship Directorate: one admin dashboard and one public site.",
+      "tags": [
+        "React",
+        "Vite",
+        "Next.js",
+        "Permissions",
+        "ar/en"
+      ],
+      "metric": "500K+",
+      "metricLabel": "users",
+      "slug": "riyada",
+      "context": "StarSphere",
+      "links": [
+        {
+          "label": "Visit Riyada",
+          "href": "https://riyada.iq/en"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Admin Dashboard",
+          "desc": "500,000+ users, dynamic roles across 15+ permission levels.",
+          "tags": [
+            "React",
+            "Vite",
+            "React Query",
+            "Charts"
+          ],
+          "highlights": [
+            "Manages data for 500,000+ users",
+            "Dynamic roles across 15+ permission levels",
+            "Students, trainers, centers, groups, news and notifications in one panel",
+            "Filters, charts and Excel export for daily reporting"
+          ]
+        },
+        {
+          "name": "Landing Page",
+          "desc": "Public site in Next.js, Arabic and English.",
+          "tags": [
+            "Next.js",
+            "i18n"
+          ],
+          "link": "https://riyada.iq/en",
+          "highlights": [
+            "Public site of the platform, in Arabic and English",
+            "News, articles, gallery and partner pages",
+            "Contact and submission forms connected to the API"
+          ]
+        }
+      ]
+    },
+    {
       "idx": "PRJ-04",
       "kind": "dashboard",
       "title": "Dashboard Entrepreneurship",
@@ -318,9 +318,10 @@
       "desc": "Ministry of Higher Education control panel managing 1.5M+ student and project records, with role-based access for 50+ user roles, a streamlined project review workflow, and messaging handling thousands of messages a day.",
       "tags": [
         "React",
+        "TypeScript",
         "RBAC",
-        "Large tables",
-        "Messaging"
+        "OpenAPI",
+        "i18next"
       ],
       "metric": "1.5M+",
       "metricLabel": "student & project records",
@@ -335,8 +336,9 @@
       "highlights": [
         "Control panel over 1.5M+ student and project records",
         "Role-based access for 50+ user roles",
-        "A clear review workflow, from project creation to decision",
-        "Messaging between students and authorities, thousands of messages a day"
+        "A clear review workflow, from project creation to decision, with feasibility studies and work plans",
+        "Messaging between students and authorities, thousands of messages a day",
+        "API calls typed from the OpenAPI specification"
       ]
     },
     {
@@ -412,28 +414,6 @@
     {
       "idx": "PRJ-08",
       "kind": "dashboard",
-      "title": "EPMS Dashboard",
-      "category": "Product",
-      "desc": "Internal dashboard for LightRing, built on a typed OpenAPI client with i18next localization.",
-      "tags": [
-        "React",
-        "Vite",
-        "TypeScript",
-        "i18next",
-        "OpenAPI"
-      ],
-      "slug": "epms-dashboard",
-      "context": "LightRing Technology",
-      "highlights": [
-        "Project management for a startup incubator",
-        "Project submission and review, feasibility studies and work plans",
-        "Users, roles and reports behind protected routes",
-        "API calls typed from the OpenAPI specification"
-      ]
-    },
-    {
-      "idx": "PRJ-09",
-      "kind": "dashboard",
       "title": "Dynamic Resume Platform",
       "category": "Personal",
       "desc": "A dynamic resume platform: a NestJS + Prisma API with a Next.js front end.",
@@ -462,7 +442,7 @@
       ]
     },
     {
-      "idx": "PRJ-10",
+      "idx": "PRJ-09",
       "kind": "landing",
       "title": "Karwatt Taxi",
       "category": "Landing",
@@ -505,7 +485,7 @@
       "dates": "Jul 2025 – Aug 2025",
       "points": [
         "Built the Ministry of Higher Education dashboard over 1.5M+ records and 50+ user roles",
-        "Developed reusable interface components for internal dashboard systems, including EPMS",
+        "Developed reusable interface components for internal dashboard systems",
         "Integrated backend services through a typed OpenAPI client and managed complex application state with the backend team"
       ]
     },

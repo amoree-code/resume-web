@@ -184,12 +184,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skills-stage { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 4vw; align-items: center; min-height: 100svh; padding-block: 90px; }
 .skills-copy .title { font-size: clamp(2.4rem, 4.4vw, 4.2rem); }
 .skills-list { margin-top: 1.6rem; }
-.skills-list button { display: block; width: 100%; text-align: start; border: 0; background: none; padding: 9px 0; }
-.skills-label { display: block; width: fit-content; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; transform-origin: 0 50%; transition: color 0.25s, transform 0.5s var(--out); }
+.skills-list button { width: 100%; text-align: start; border: 0; background: none; padding: 9px 0; }
+.skills-list button { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); gap: 0 1rem; align-items: baseline; }
+.skills-label { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.15; transition: color 0.25s; }
 .skills-list button:hover .skills-label { color: var(--mark); }
-.skills-list li[data-on="true"] .skills-label { color: var(--mark); transform: scale(1.22); }
-.skills-items { display: grid; color: var(--soft); }
-.skills-steps { display: none; }
+.skills-list li[data-on="true"] .skills-label { color: var(--mark); }
+.skills-items { color: var(--soft); line-height: 1.45; }
 .skills-box { position: relative; isolation: isolate; height: min(84svh, 54vw); }
 .orbit-words { position: absolute; inset: 0; }
 .orbit-words span {
@@ -331,7 +331,8 @@ html.star-cursor .cursor[data-seen="true"] { opacity: 1; }
   .about-box { order: -1; height: 34svh; }
   .about-copy { padding-block: 0; gap: 1.2rem; }
   .skills-stage { padding-block: 70px 90px; gap: 16px; }
-  .skills-box { order: -1; height: 96vw; }
+  .skills-box { order: -1; height: min(84vw, 44svh); }
+  .skills-list button { grid-template-columns: minmax(0, 1fr); padding-block: 7px; }
   .pj-hero-stage { align-content: end; gap: 24px; padding-block: 76px 100px; }
   .pj-box { order: -1; height: 34svh; }
   .parts-copy { padding-block: 0; }
@@ -383,12 +384,6 @@ html.star-cursor .cursor[data-seen="true"] { opacity: 1; }
   html.js .drum-turn { display: block; position: relative; height: 100%; transform-style: preserve-3d; transform: translateZ(calc(var(--h) / -2)) rotateY(13deg) rotateX(calc(var(--turn, 0deg) - 9deg)); }
   html.js .drum-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 6px; transform: rotateX(calc(var(--i) * -90deg)) translateZ(calc(var(--h) / 2)); }
 
-  html.js .skills { height: calc(100vh + (var(--n) - 1) * 52vh); }
-  html.js .skills-stage { position: sticky; top: 0; height: 100svh; }
-  html.js .skills-items { grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--out); }
-  html.js .skills-items > span { min-height: 0; overflow: hidden; }
-  html.js li[data-on="true"] .skills-items { grid-template-rows: 1fr; }
-
   html.js .parts { height: calc(100vh + (var(--n) - 1) * 105vh); }
   html.js .parts-stage { position: sticky; top: 0; height: 100svh; }
   html.js .deck { perspective: 1300px; align-items: center; }
@@ -433,14 +428,6 @@ html.star-cursor .cursor[data-seen="true"] { opacity: 1; }
   html.js .work-title { top: 14px; padding: 8px 18px 10px; }
   .work-title h2 { font-size: 1.3rem; }
   html.js .fly-card[data-parts="true"] .fly-tags { display: none; }
-  /* one skill group at a time, under the planet */
-  html.js .skills-stage { align-content: center; gap: 10px; padding-block: 60px 84px; }
-  html.js .skills-box { height: min(84vw, 44svh); }
-  html.js .skills-copy .title { font-size: 2.2rem; }
-  html.js .skills-list { display: grid; margin-top: 0.6rem; min-height: 6.6rem; }
-  html.js .skills-list li { grid-area: 1 / 1; visibility: hidden; }
-  html.js .skills-list li[data-on="true"] { visibility: visible; }
-  html.js .skills-steps { display: flex; margin-inline-start: -8px; }
   html.js .parts-stage { align-content: center; gap: 6px; padding-block: 60px 84px; }
   html.js .parts-copy { gap: 0.8rem; }
   html.js .parts .about-box { height: 22svh; }

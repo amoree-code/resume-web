@@ -10,6 +10,5 @@ export const PROJECT_SCENES: Record<string, { hero: FormationName; built: Format
   'hospital-system': { hero: 'solve', built: ['frame'] },
   'karwatt-taxi': { hero: 'frame', built: ['globe'] },
   'tajer-baghdad': { hero: 'mirror', built: ['medallion'] },
-  'epms-dashboard': { hero: 'chart', built: ['frame'] },
   'dynamic-resume-platform': { hero: 'frame', built: ['stack'] },
 };
