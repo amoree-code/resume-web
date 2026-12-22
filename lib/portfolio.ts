@@ -6,7 +6,15 @@ export type SkillGroup = { label: string; items: string[] };
 export type ProjectLink = { label: string; href: string };
 /** a sub-product of a grouped project, e.g. dashboard, SDK, landing page */
 export type ProjectPart = { name: string; desc: string; tags: string[]; highlights: string[]; link?: string };
+/** projects are listed in this order: groups, then dashboards, then landing pages */
+export type ProjectKind = 'group' | 'dashboard' | 'landing';
+export const KIND_LABELS: Record<ProjectKind, string> = {
+  group: 'Project groups',
+  dashboard: 'Dashboards',
+  landing: 'Landing pages',
+};
 export type Project = {
+  kind: ProjectKind;
   idx: string;
   slug: string;
   title: string;

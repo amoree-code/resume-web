@@ -24,6 +24,7 @@ export function GET() {
     `- Role: ${PERSON.jobTitle}`,
     `- Location: ${PERSON.city}, ${PERSON.country}`,
     `- [Portfolio](${SITE_URL}): this site`,
+    `- [Arabic version](${SITE_URL}/ar): ${PERSON.nameAr}`,
     `- [GitHub](${PROFILES.github}): public repositories`,
     `- [LinkedIn](${PROFILES.linkedin}): professional profile`,
     `- [Resume](${RESUME_URL}): current CV (PDF)`,

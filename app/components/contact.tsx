@@ -2,6 +2,7 @@ import SectionMark from './section-mark';
 import SplitReveal from './split-reveal';
 import Words from './words';
 import { CONTACT_LINKS } from '@/lib/contact';
+import { PERSON } from '@/lib/site';
 
 const href = (label: string) => CONTACT_LINKS.find((l) => l.label === label)!.href;
 const EMAIL = href('Email');
@@ -28,7 +29,7 @@ export default function Contact() {
               <a key={l.label} className="textlink" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noreferrer' : undefined}>{l.label}</a>
             ))}
           </nav>
-          <p className="contact-sign">© 2026 Ameer Abdulkareem Jabbar Lami</p>
+          <p className="contact-sign">© 2026 {PERSON.name}, <span lang="ar" dir="rtl">{PERSON.nameAr}</span></p>
         </div>
       </div>
     </section>

@@ -240,7 +240,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .work-arrow { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; transition: background-color 0.2s, color 0.2s, opacity 0.2s; }
 .work-arrow:hover:enabled { background: var(--gold); color: var(--ink); }
 .work-count { min-width: 5.5em; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.work-name { display: none; }
+.work-kind { display: inline-block; min-width: 7.6em; text-align: end; margin-inline-end: 0.7em; color: var(--soft); }
 .work-arrow:disabled { opacity: 0.35; cursor: default; }
 
 /* ---------- education ---------- */
@@ -297,12 +297,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pj-next:hover { color: var(--mark); }
 .pj-next:hover svg { transform: translateX(0.25em); }
 
+/* ---------- Arabic page ---------- */
+/* Arabic letters join, so text here moves by the word and never by the letter */
+.ar { line-height: 1.8; }
+.ar .title, .ar .pj-title { line-height: 1.25; }
+.ar .title { font-size: clamp(2.3rem, 4.6vw, 4.2rem); }
+.ar .pj-title { font-size: clamp(2.6rem, min(5.6vw, 11svh), 5.6rem); }
+.ar h3 { line-height: 1.35; }
+.ar .mark-line { transform-origin: 100% 50%; }
+.ar .built-lines li { line-height: 1.4; }
+.ar .built-lines p { grid-column: 2; margin-top: 0.5rem; font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.8; color: var(--soft); }
+.ar-jobs { display: grid; gap: 34px; margin-top: 2.4rem; }
+.ar-section { padding-block: 100px; }
+.ar-kind { margin: 3.4rem 0 1.4rem; font-size: 1.8rem; color: var(--mark); }
+.ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 34px 26px; }
+.ar-grid .slab { padding: 26px 28px; }
+.ar-grid h4 { font-size: 1.75rem; line-height: 1.35; }
+.ar-grid p { margin-top: 0.5rem; }
+.ar-skills { display: grid; gap: 1.1rem; margin-top: 2.2rem; }
+.ar-skills dt { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.4; color: var(--mark); }
+.ar-skills dd { margin: 0; color: var(--soft); }
+
 /* ---------- phones ---------- */
 @media (max-width: 859px) {
   .hero { align-items: flex-end; }
   .topbar { padding: 14px var(--gutter); }
   .brand { height: 46px; padding: 0 14px 0 10px; border-radius: 12px; background: var(--dock); font-size: 1.05rem; white-space: nowrap; }
   .topbar .textlink { padding: 0 12px; }
+  /* the hero has its own CV button; the bar keeps room for the language */
+  .topbar .topbar-cv { display: none; }
   .hero-wall { inset: 0 0 auto; height: 30svh; }
   .hero-inner { padding-block: 25svh 110px; }
   .hero-name { margin-bottom: 0.7em; }

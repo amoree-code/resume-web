@@ -72,7 +72,7 @@ export default function ProjectParts({ title, parts, shapes }: { title: string; 
                   {part.highlights.map((h, k) => <li key={h}><Words when="parent" delay={0.15 + k * 0.12} text={h} /></li>)}
                 </ul>
                 <p className="fly-tags"><Words when="parent" delay={0.5} text={part.tags.join(', ')} /></p>
-                {part.link && <a className="fly-link" href={part.link} target="_blank" rel="noreferrer">Visit the {part.name.toLowerCase()}</a>}
+                {part.link && <a className="fly-link" href={part.link} target="_blank" rel="noreferrer">Open {part.name}</a>}
               </article>
             ))}
           </div>

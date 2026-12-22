@@ -14,8 +14,19 @@ export const PROFILES = {
 
 export const PERSON = {
   name: 'Ameer Abdulkareem Jabbar Lami',
-  // Genuine spellings and shortenings of the same name only.
-  alternateName: ['Ameer Abdulkareem Lami', 'Ameer Jabbar Lami', 'Amir Abdulkarim Jabbar'],
+  nameAr: 'أمير عبدالكريم جبار لامي',
+  // The same name shortened, and in Arabic with and without the hamza and the space.
+  alternateName: [
+    'Ameer Abdulkareem',
+    'Ameer Abdulkareem Lami',
+    'Ameer Jabbar Lami',
+    'Ameer Lami',
+    'أمير عبدالكريم جبار لامي',
+    'أمير عبد الكريم جبار لامي',
+    'امير عبدالكريم جبار لامي',
+    'أمير عبدالكريم',
+    'امير عبد الكريم',
+  ],
   jobTitle: 'Front-End Specialized Full-Stack Developer',
   shortTitle: 'Full-Stack Developer',
   city: 'Baghdad',
@@ -49,6 +60,9 @@ export const PERSON = {
 } as const;
 
 export const SITE_TITLE = `${PERSON.name} | ${PERSON.shortTitle}`;
+export const SITE_TITLE_AR = `${PERSON.nameAr} | مطور ويب متكامل`;
+export const SITE_DESCRIPTION_AR =
+  'أمير عبدالكريم جبار لامي، مطور ويب متكامل متخصص في الواجهات الأمامية في بغداد، العراق. يبني لوحات تحكم للجهات الحكومية وأنظمة محادثة فورية باستخدام React وNext.js وTypeScript.';
 export const SITE_DESCRIPTION =
   'Ameer Abdulkareem Jabbar Lami is a front-end specialized full-stack developer in Baghdad, Iraq, building React, Next.js and TypeScript dashboards for government platforms and real-time SaaS.';
 
@@ -57,3 +71,6 @@ export const IDS = {
   website: `${SITE_URL}/#website`,
   profilePage: `${SITE_URL}/#profilepage`,
 } as const;
+
+/** hreflang: the home page and its Arabic version. */
+export const LANGUAGES = { en: '/', ar: '/ar', 'x-default': '/' };

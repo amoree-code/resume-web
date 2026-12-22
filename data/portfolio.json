@@ -122,9 +122,10 @@
   "projects": [
     {
       "idx": "PRJ-01",
-      "title": "StarDesk",
+      "kind": "group",
+      "title": "Technical Support System",
       "category": "SaaS",
-      "desc": "Technical Support System: a real-time platform where support teams and customers talk.",
+      "desc": "Real-time Customer Communication Platform: live chat and ticketing between customers and support teams.",
       "tags": [
         "React",
         "TypeScript",
@@ -134,7 +135,7 @@
       ],
       "metric": "10+",
       "metricLabel": "production platforms",
-      "slug": "stardesk",
+      "slug": "technical-support-system",
       "context": "StarSphere",
       "parts": [
         {
@@ -187,6 +188,7 @@
     },
     {
       "idx": "PRJ-02",
+      "kind": "group",
       "title": "Riyada",
       "category": "Gov",
       "desc": "The platform of the Entrepreneurship Directorate: one admin dashboard and one public site.",
@@ -242,6 +244,75 @@
     },
     {
       "idx": "PRJ-03",
+      "kind": "group",
+      "title": "Ocean",
+      "slug": "ocean",
+      "category": "Open source",
+      "context": "Open source",
+      "desc": "A local-first workspace that gives Claude, Codex, Gemini and other AI coding clients the same projects, tasks, memory and rules.",
+      "tags": [
+        "TypeScript",
+        "Node.js",
+        "MCP",
+        "SQLite"
+      ],
+      "links": [
+        {
+          "label": "Visit Ocean",
+          "href": "https://amoree-code.github.io/ocean/"
+        },
+        {
+          "label": "Source code",
+          "href": "https://github.com/amoree-code/ocean"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Workspace & CLI",
+          "desc": "One set of tasks and memory for every AI client, on your own machine.",
+          "tags": [
+            "TypeScript",
+            "Node.js",
+            "SQLite",
+            "MCP"
+          ],
+          "highlights": [
+            "Start a task in one AI client and continue it in another",
+            "Shared memory with full-text and vector search",
+            "Plain files on your own machine: no account, no server",
+            "Published on npm as @amoree-code/ocean"
+          ]
+        },
+        {
+          "name": "Ocean Companion",
+          "desc": "Menu-bar desktop app with the Ocean Home dashboard.",
+          "tags": [
+            "Tauri",
+            "TypeScript"
+          ],
+          "highlights": [
+            "A menu-bar desktop app, one shortcut away",
+            "Opens the Ocean Home dashboard"
+          ]
+        },
+        {
+          "name": "MCP Servers",
+          "desc": "UI components and browser control for AI clients.",
+          "tags": [
+            "MCP",
+            "shadcn/ui",
+            "Chrome DevTools"
+          ],
+          "highlights": [
+            "Ocean UI/UX: 109 right-to-left ready components that any AI client can install by name",
+            "Ocean Browser: lets an AI client work in a real, signed-in browser"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": "PRJ-04",
+      "kind": "dashboard",
       "title": "Dashboard Entrepreneurship",
       "category": "Gov",
       "desc": "Ministry of Higher Education control panel managing 1.5M+ student and project records, with role-based access for 50+ user roles, a streamlined project review workflow, and messaging handling thousands of messages a day.",
@@ -269,8 +340,9 @@
       ]
     },
     {
-      "idx": "PRJ-04",
-      "title": "Archive Documents",
+      "idx": "PRJ-05",
+      "kind": "dashboard",
+      "title": "Dashboard Archive Documents",
       "category": "Gov",
       "desc": "Baghdad Chamber of Commerce document archive: 85,000+ importer and exporter records with fast search, separate manager and employee panels, 8 permission tiers, and the platform landing page.",
       "tags": [
@@ -293,7 +365,8 @@
       ]
     },
     {
-      "idx": "PRJ-05",
+      "idx": "PRJ-06",
+      "kind": "dashboard",
       "title": "Hospital System",
       "category": "Product",
       "desc": "QR-based room scanning and inventory tracking across 200+ rooms, with real-time availability of rooms, equipment and items, and role-based access for staff across 15+ departments.",
@@ -308,12 +381,6 @@
       "metricLabel": "rooms tracked live",
       "slug": "hospital-system",
       "context": "Freelance",
-      "links": [
-        {
-          "label": "Source code",
-          "href": "https://github.com/amoree-code/Hospital-System-Kafaat"
-        }
-      ],
       "highlights": [
         "Inventory organized the way the building is: floors, rooms, then items",
         "Scan a QR code to see what a room holds",
@@ -322,32 +389,8 @@
       ]
     },
     {
-      "idx": "PRJ-06",
-      "title": "Karwatt Taxi",
-      "category": "Landing",
-      "desc": "Responsive landing page for a fully electric taxi platform, deployed with Docker and nginx.",
-      "tags": [
-        "Next.js",
-        "Docker",
-        "nginx"
-      ],
-      "slug": "karwatt-taxi",
-      "context": "StarSphere",
-      "links": [
-        {
-          "label": "Visit site",
-          "href": "https://karwatt.taxi"
-        }
-      ],
-      "highlights": [
-        "Public landing page for a fully electric taxi platform",
-        "Responsive layout from phone to desktop",
-        "Home, about and contact pages with search-engine metadata",
-        "Deployed with Docker and nginx"
-      ]
-    },
-    {
       "idx": "PRJ-07",
+      "kind": "dashboard",
       "title": "Tajer Baghdad",
       "category": "Gov",
       "desc": "Certificate of Origin portal for Baghdad traders, with an Arabic-first, right-to-left interface.",
@@ -368,6 +411,7 @@
     },
     {
       "idx": "PRJ-08",
+      "kind": "dashboard",
       "title": "EPMS Dashboard",
       "category": "Product",
       "desc": "Internal dashboard for LightRing, built on a typed OpenAPI client with i18next localization.",
@@ -389,6 +433,7 @@
     },
     {
       "idx": "PRJ-09",
+      "kind": "dashboard",
       "title": "Dynamic Resume Platform",
       "category": "Personal",
       "desc": "A dynamic resume platform: a NestJS + Prisma API with a Next.js front end.",
@@ -415,6 +460,32 @@
         "NestJS API with JWT sign-in and Swagger documentation",
         "PostgreSQL through Prisma"
       ]
+    },
+    {
+      "idx": "PRJ-10",
+      "kind": "landing",
+      "title": "Karwatt Taxi",
+      "category": "Landing",
+      "desc": "Responsive landing page for a fully electric taxi platform, deployed with Docker and nginx.",
+      "tags": [
+        "Next.js",
+        "Docker",
+        "nginx"
+      ],
+      "slug": "karwatt-taxi",
+      "context": "StarSphere",
+      "links": [
+        {
+          "label": "Visit site",
+          "href": "https://karwatt.taxi"
+        }
+      ],
+      "highlights": [
+        "Public landing page for a fully electric taxi platform",
+        "Responsive layout from phone to desktop",
+        "Home, about and contact pages with search-engine metadata",
+        "Deployed with Docker and nginx"
+      ]
     }
   ],
   "experience": [
@@ -424,7 +495,7 @@
       "dates": "Sep 2025 – Present",
       "points": [
         "Build and maintain responsive dashboards and landing pages for the company's client platforms, including RCCM, Riyada and the Karwatt landing page",
-        "Build the agent dashboard (live chat, tickets, 4 languages) and the Web SDK of StarDesk, a real-time support platform",
+        "Build the agent dashboard (live chat, tickets, 4 languages) and the Web SDK of the Technical Support System, a real-time customer communication platform",
         "Work with designers on pixel-perfect UI, cross-browser and mobile-first; React 19, Vite, TanStack, Tailwind, shadcn/ui and Next.js"
       ]
     },

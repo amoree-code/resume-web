@@ -16,8 +16,13 @@ const LINKS = [
   ['contact', 'Contact'],
 ] as const;
 
+const LABELS_AR: Record<string, string> = { about: 'الخدمات', experience: 'الخبرة', work: 'المشاريع', education: 'التعليم', contact: 'تواصل' };
+
 export default function Header() {
-  const home = usePathname() === '/';
+  const pathname = usePathname();
+  const ar = pathname === '/ar';
+  const base = ar ? '/ar' : '/';
+  const home = ar || pathname === '/';
   const [seen, setSeen] = useState('');
   const dock = useRef<HTMLElement>(null);
   const active = home ? seen : 'work';
@@ -33,7 +38,7 @@ export default function Header() {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, [home]);
+  }, [home, pathname]);
 
   // one gold pill slides under the active link
   useEffect(() => {
@@ -49,7 +54,7 @@ export default function Header() {
     ro.observe(bar);
     place();
     return () => ro.disconnect();
-  }, [active]);
+  }, [active, ar]);
 
   const go = (e: React.MouseEvent, id: string) => {
     if (!home) return; // from a project page the link itself leads home
@@ -60,20 +65,21 @@ export default function Header() {
   return (
     <>
       <header className="topbar">
-        <Link href="/" className="brand" onClick={(e) => go(e, 'top')}>
+        <Link href={base} className="brand" onClick={(e) => go(e, 'top')}>
           <Star size={26} className="brand-star" />
-          Ameer Abdulkareem
+          {ar ? 'أمير عبدالكريم' : 'Ameer Abdulkareem'}
         </Link>
         <div className="topbar-tools">
-          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="textlink">Resume</a>
+          <Link href={ar ? '/' : '/ar'} hrefLang={ar ? 'en' : 'ar'} lang={ar ? 'en' : 'ar'} className="textlink">{ar ? 'English' : 'العربية'}</Link>
+          <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="textlink topbar-cv">{ar ? 'السيرة' : 'Resume'}</a>
           <ThemeToggle />
         </div>
       </header>
-      <nav ref={dock} className="dock" aria-label="Primary">
+      <nav ref={dock} className="dock" aria-label={ar ? 'القائمة الرئيسية' : 'Primary'}>
         <span className="dock-pill" aria-hidden="true" />
         {LINKS.map(([id, label]) => (
-          <Link key={id} href={`/#${id}`} className="dock-link" aria-current={active === id ? 'true' : undefined} onClick={(e) => go(e, id)}>
-            {label}
+          <Link key={id} href={`${base}#${id}`} className="dock-link" aria-current={active === id ? 'true' : undefined} onClick={(e) => go(e, id)}>
+            {ar ? LABELS_AR[id] : label}
           </Link>
         ))}
       </nav>

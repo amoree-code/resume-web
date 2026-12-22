@@ -7,7 +7,7 @@ import Link from 'next/link';
 import SplitReveal from './split-reveal';
 import Words from './words';
 import { clamp01, dwell, reducedMotion, scrollToStep } from '@/lib/stage';
-import { partSlug, type Project } from '@/lib/portfolio';
+import { KIND_LABELS, partSlug, type Project } from '@/lib/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -107,7 +107,7 @@ export default function Work({ projects }: { projects: Project[] }) {
           <button type="button" className="work-arrow" aria-label="Previous project" disabled={at === 0} onClick={() => go(at - 1)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
           </button>
-          <p className="work-count" aria-live="polite"><span className="work-name">{projects[at].title}</span> {at + 1} / {n}</p>
+          <p className="work-count" aria-live="polite"><span className="work-kind">{KIND_LABELS[projects[at].kind]}</span> {at + 1} / {n}</p>
           <button type="button" className="work-arrow" aria-label="Next project" disabled={at === n - 1} onClick={() => go(at + 1)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
           </button>
