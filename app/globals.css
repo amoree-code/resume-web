@@ -1287,38 +1287,38 @@ html.custom-cursor .cursor-ring {
 }
 
 /* 3D project ring */
-.ring {
-  --ring-w: min(380px, 82vw);
-  --ring-r: calc(var(--ring-w) * 1.32);
+.orbit {
+  --orbit-w: min(380px, 82vw);
+  --orbit-r: calc(var(--orbit-w) * 1.32);
   position: relative;
-  height: 600px;
+  height: 670px;
   perspective: 1600px;
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
   border-radius: 22px;
 }
-.ring:focus {
+.orbit:focus {
   outline: none;
 }
-.ring:focus-visible {
+.orbit:focus-visible {
   outline: 2px solid var(--accent);
 }
-.ring:active {
+.orbit:active {
   cursor: grabbing;
 }
-.ring-spin {
+.orbit-spin {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
   transition: transform 0.8s var(--ease-out);
 }
-.ring-card {
+.orbit-card {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(50% - var(--ring-w) / 2);
-  width: var(--ring-w);
+  left: calc(50% - var(--orbit-w) / 2);
+  width: var(--orbit-w);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1331,25 +1331,25 @@ html.custom-cursor .cursor-ring {
   opacity: 0.4;
   transition: opacity 0.5s, border-color 0.5s, box-shadow 0.5s;
 }
-.ring-card[data-front="true"] {
+.orbit-card[data-front="true"] {
   opacity: 1;
   border-color: var(--accent);
   box-shadow: 0 30px 80px -30px var(--glow);
 }
-.ring-card[data-front="false"] a {
+.orbit-card[data-front="false"] a {
   pointer-events: none;
 }
-.ring-card .work-foot {
+.orbit-card .work-foot {
   margin-top: auto;
 }
-.ring-parts {
+.orbit-parts {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 8px;
 }
-.ring-parts li {
+.orbit-parts li {
   display: grid;
   padding: 8px 12px;
   border-left: 2px solid var(--accent);
@@ -1358,10 +1358,10 @@ html.custom-cursor .cursor-ring {
   font-size: var(--text-sm);
   line-height: 1.45;
 }
-.ring-parts span {
+.orbit-parts span {
   color: var(--muted);
 }
-.ring-nav {
+.orbit-nav {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1375,7 +1375,11 @@ html.custom-cursor .cursor-ring {
   transition: transform 0.25s var(--ease-out);
 }
 @media (prefers-reduced-motion: reduce) {
-  .ring-spin {
+  .orbit-spin {
     transition: none;
   }
+}
+.work-filter[aria-pressed="true"] {
+  background: var(--accent);
+  border-radius: 999px;
 }

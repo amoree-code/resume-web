@@ -76,7 +76,7 @@ export default function Work({ projects }: { projects: Project[] }) {
       </div>
 
       <div
-        className="ring"
+        className="orbit"
         role="group"
         aria-roledescription="carousel"
         aria-label="Projects"
@@ -90,15 +90,15 @@ export default function Work({ projects }: { projects: Project[] }) {
         onPointerLeave={endDrag}
       >
         <div
-          className="ring-spin"
-          style={{ transform: `translateZ(calc(var(--ring-r) * -1)) rotateY(${-turn * step}deg)` }}
+          className="orbit-spin"
+          style={{ transform: `translateZ(calc(var(--orbit-r) * -1)) rotateY(${-turn * step}deg)` }}
         >
           {visible.map((p, i) => (
             <article
               key={p.idx}
-              className="ring-card"
+              className="orbit-card"
               data-front={i === active}
-              style={{ transform: `rotateY(${i * step}deg) translateZ(var(--ring-r))` }}
+              style={{ transform: `rotateY(${i * step}deg) translateZ(var(--orbit-r))` }}
               onClick={() => i !== active && goTo(i)}
               onFocus={() => i !== active && goTo(i)}
             >
@@ -115,7 +115,7 @@ export default function Work({ projects }: { projects: Project[] }) {
               <h3 className="work-title">{p.title}</h3>
               <p className="work-desc">{p.desc}</p>
               {p.parts && (
-                <ul className="ring-parts">
+                <ul className="orbit-parts">
                   {p.parts.map((part) => (
                     <li key={part.name}>
                       <strong>{part.name}</strong>
@@ -147,7 +147,7 @@ export default function Work({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      <div className="ring-nav">
+      <div className="orbit-nav">
         <button type="button" className="btn btn-ghost" onClick={() => go(-1)} aria-label="Previous project">←</button>
         <span className="mono" aria-live="polite">
           {active + 1} / {count} · {visible[active].title}
