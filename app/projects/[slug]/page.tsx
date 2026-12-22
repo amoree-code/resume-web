@@ -25,11 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
   const title = `${p.title} | ${PERSON.name}`;
+  const keywords = [p.title, ...p.tags, PERSON.name, PERSON.nameAr];
   const url = `/projects/${slug}`;
   const images = [`${SITE_URL}/opengraph-image`];
   return {
     title,
     description: p.desc,
+    keywords,
     alternates: { canonical: url },
     openGraph: { type: 'article', url, title, description: p.desc, siteName: PERSON.name, locale: 'en_US', images },
     twitter: { card: 'summary_large_image', title, description: p.desc, images },

@@ -84,7 +84,7 @@ export default function Work({ projects }: { projects: Project[] }) {
                 {p.metric && <p className="fly-metric"><strong>{p.metric}</strong> {p.metricLabel}</p>}
                 <p className="fly-tags"><Words when="parent" delay={0.3} text={p.tags.join(', ')} /></p>
                 <p className="fly-links">
-                  <Link className="fly-open" href={`/projects/${p.slug}`} aria-label={`${p.title}: full details`}>Full details</Link>
+                  <Link className="fly-open" data-cursor="View" href={`/projects/${p.slug}`} aria-label={`${p.title}: full details`}>Full details</Link>
                   {p.links?.map((l) => (
                     <a key={l.href} className="fly-link" href={l.href} target="_blank" rel="noreferrer" aria-label={`${p.title}: ${l.label}`}>{l.label}</a>
                   ))}

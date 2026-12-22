@@ -9,6 +9,7 @@ export default function CvDownloadButton() {
       rel="noopener noreferrer"
       className="btn btn-turquoise"
       data-magnetic
+      data-cursor="Open"
     >
       <svg
         width="16"

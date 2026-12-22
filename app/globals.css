@@ -297,26 +297,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pj-next:hover { color: var(--mark); }
 .pj-next:hover svg { transform: translateX(0.25em); }
 
-/* ---------- Arabic page ---------- */
-/* Arabic letters join, so text here moves by the word and never by the letter */
-.ar { line-height: 1.8; }
-.ar .title, .ar .pj-title { line-height: 1.25; }
-.ar .title { font-size: clamp(2.3rem, 4.6vw, 4.2rem); }
-.ar .pj-title { font-size: clamp(2.6rem, min(5.6vw, 11svh), 5.6rem); }
-.ar h3 { line-height: 1.35; }
-.ar .mark-line { transform-origin: 100% 50%; }
-.ar .built-lines li { line-height: 1.4; }
-.ar .built-lines p { grid-column: 2; margin-top: 0.5rem; font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.8; color: var(--soft); }
-.ar-jobs { display: grid; gap: 34px; margin-top: 2.4rem; }
-.ar-section { padding-block: 100px; }
-.ar-kind { margin: 3.4rem 0 1.4rem; font-size: 1.8rem; color: var(--mark); }
-.ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 34px 26px; }
-.ar-grid .slab { padding: 26px 28px; }
-.ar-grid h4 { font-size: 1.75rem; line-height: 1.35; }
-.ar-grid p { margin-top: 0.5rem; }
-.ar-skills { display: grid; gap: 1.1rem; margin-top: 2.2rem; }
-.ar-skills dt { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.4; color: var(--mark); }
-.ar-skills dd { margin: 0; color: var(--soft); }
+/* ---------- cursor: a glazed star, mouse only ---------- */
+.cursor { display: none; }
+html.star-cursor, html.star-cursor * { cursor: none !important; }
+html.star-cursor .cursor { display: block; position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0; transition: opacity 0.2s; will-change: transform; }
+html.star-cursor .cursor[data-seen="true"] { opacity: 1; }
+.cursor-star { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; overflow: visible; transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.35, 1); }
+.cursor-star polygon { fill: var(--gold); stroke: var(--ink); stroke-width: 9; stroke-linejoin: round; transition: fill 0.25s, fill-opacity 0.25s; }
+.cursor-label { position: absolute; left: 20px; top: 16px; padding: 0.2em 0.8em; border-radius: 99px; background: var(--ink); color: var(--cream); font-size: 0.85rem; font-weight: 600; white-space: nowrap; opacity: 0; transform: scale(0.5); transform-origin: 0 0; transition: opacity 0.2s, transform 0.35s var(--out); }
+.cursor[data-type="link"] .cursor-star, .cursor[data-type="label"] .cursor-star { transform: rotate(67.5deg) scale(1.55); }
+.cursor[data-type="link"] polygon, .cursor[data-type="label"] polygon { fill: var(--turquoise); fill-opacity: 0.45; stroke-width: 7; }
+.cursor[data-type="label"] .cursor-label { opacity: 1; transform: none; }
+.cursor[data-type="text"] .cursor-star { transform: scale(0.55); }
+.cursor[data-down="true"] .cursor-star { transform: rotate(45deg) scale(0.8); }
 
 /* ---------- phones ---------- */
 @media (max-width: 859px) {
@@ -324,8 +317,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .topbar { padding: 14px var(--gutter); }
   .brand { height: 46px; padding: 0 14px 0 10px; border-radius: 12px; background: var(--dock); font-size: 1.05rem; white-space: nowrap; }
   .topbar .textlink { padding: 0 12px; }
-  /* the hero has its own CV button; the bar keeps room for the language */
-  .topbar .topbar-cv { display: none; }
   .hero-wall { inset: 0 0 auto; height: 30svh; }
   .hero-inner { padding-block: 25svh 110px; }
   .hero-name { margin-bottom: 0.7em; }

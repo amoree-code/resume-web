@@ -3,7 +3,8 @@ import { Rakkas, Readex_Pro } from 'next/font/google';
 import SmoothScroll from './components/smooth-scroll';
 import Scene3D from './components/scene-3d-lazy';
 import Magnetic from './components/magnetic';
-import { PERSON, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
+import Cursor from './components/cursor';
+import { PERSON, SEARCH_TERMS, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 import './globals.css';
 
 // Both faces carry Latin and Arabic, so an Arabic version needs no second pairing.
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  keywords: SEARCH_TERMS,
   applicationName: PERSON.name,
   authors: [{ name: PERSON.name, url: SITE_URL }],
   creator: PERSON.name,
@@ -52,6 +54,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     siteName: PERSON.name,
     locale: 'en_US',
+    alternateLocale: 'ar_IQ',
   },
   twitter: {
     card: 'summary_large_image',
@@ -96,6 +99,7 @@ export default function RootLayout({
           <Scene3D />
         </div>
         {children}
+        <Cursor />
       </body>
     </html>
   );

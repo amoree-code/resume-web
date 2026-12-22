@@ -22,8 +22,9 @@ Personal portfolio/resume site for Ameer Abdulkareem Jabbar Lami (front-end deve
 ## Architecture
 
 - Entry point: `app/page.tsx` — composes all page sections in order: Header, Hero, About, Languages (skills), Experience, Work, Education, Contact.
-- `app/projects/[slug]/page.tsx` — one static page per project, from the `slug`, `links`, `highlights` and `parts` in the data file. Its tile shapes are in `lib/project-scenes.ts`; add an entry there for every new project, and Arabic text in `data/portfolio.ar.ts`.
-- `app/ar/page.tsx` — the Arabic home page (`/ar`), linked to `/` with hreflang. Arabic letters join, so never use letter-by-letter animation there (`SplitReveal`, `Words by="letter"`).
+- `app/projects/[slug]/page.tsx` — one static page per project, from the `slug`, `links`, `highlights` and `parts` in the data file. Its tile shapes are in `lib/project-scenes.ts`; add an entry there for every new project.
+- The page is English only. Arabic (name, description, search terms) lives in `lib/site.ts` and goes only into metadata, JSON-LD and llms.txt.
+- `app/components/cursor.tsx` — the star cursor. Mouse only, off with reduced motion. `data-cursor="Word"` on a link shows that word beside it.
 - Project order is fixed by `kind`: groups, then dashboards, then landing pages. The paper resume (`resume-peper`) uses the same names and order.
 - `app/layout.tsx` — root shell: loads Merienda font, mounts global `SmoothScroll`, `Cursor`, and background `ParticleField` (three.js), sets SEO metadata/OpenGraph.
 - `data/portfolio.json` — single source of truth for content (stats, skillGroups, projects, experience). Edit this to change resume content, not the components.

@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Header from './components/header';
 import Hero from './components/hero';
 import About from './components/about';
@@ -8,10 +7,7 @@ import Experience from './components/experience';
 import Education from './components/education';
 import Contact from './components/contact';
 import { getPortfolioData } from '@/lib/portfolio';
-import { LANGUAGES } from '@/lib/site';
 import { buildJsonLd, serializeJsonLd } from '@/lib/structured-data';
-
-export const metadata: Metadata = { alternates: { canonical: '/', languages: LANGUAGES } };
 
 export default function Home() {
   const data = getPortfolioData();

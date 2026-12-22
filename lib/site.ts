@@ -15,6 +15,7 @@ export const PROFILES = {
 export const PERSON = {
   name: 'Ameer Abdulkareem Jabbar Lami',
   nameAr: 'أمير عبدالكريم جبار لامي',
+  nameArShort: 'أمير عبدالكريم',
   // The same name shortened, and in Arabic with and without the hamza and the space.
   alternateName: [
     'Ameer Abdulkareem',
@@ -59,18 +60,26 @@ export const PERSON = {
   ],
 } as const;
 
-export const SITE_TITLE = `${PERSON.name} | ${PERSON.shortTitle}`;
-export const SITE_TITLE_AR = `${PERSON.nameAr} | مطور ويب متكامل`;
-export const SITE_DESCRIPTION_AR =
-  'أمير عبدالكريم جبار لامي، مطور ويب متكامل متخصص في الواجهات الأمامية في بغداد، العراق. يبني لوحات تحكم للجهات الحكومية وأنظمة محادثة فورية باستخدام React وNext.js وTypeScript.';
-export const SITE_DESCRIPTION =
-  'Ameer Abdulkareem Jabbar Lami is a front-end specialized full-stack developer in Baghdad, Iraq, building React, Next.js and TypeScript dashboards for government platforms and real-time SaaS.';
+// The page is in English; Arabic appears only here, so a search in either language finds the same page.
+export const SITE_TITLE = `${PERSON.name} (${PERSON.nameArShort}) | ${PERSON.shortTitle}`;
+export const SITE_DESCRIPTION_EN =
+  'Ameer Abdulkareem Jabbar Lami, front-end specialized full-stack developer in Baghdad, Iraq: React, Next.js and TypeScript.';
+export const SITE_DESCRIPTION_AR = 'أمير عبدالكريم جبار لامي، مطور ويب متكامل في بغداد، العراق.';
+export const SITE_DESCRIPTION = `${SITE_DESCRIPTION_EN} ${SITE_DESCRIPTION_AR}`;
+export const SEARCH_TERMS = [
+  PERSON.name,
+  ...PERSON.alternateName,
+  'full-stack developer Baghdad',
+  'front-end developer Iraq',
+  'React developer Iraq',
+  'Next.js developer Baghdad',
+  'مطور ويب بغداد',
+  'مبرمج مواقع العراق',
+  'مطور واجهات أمامية',
+];
 
 export const IDS = {
   person: `${SITE_URL}/#person`,
   website: `${SITE_URL}/#website`,
   profilePage: `${SITE_URL}/#profilepage`,
 } as const;
-
-/** hreflang: the home page and its Arabic version. */
-export const LANGUAGES = { en: '/', ar: '/ar', 'x-default': '/' };

@@ -1,12 +1,9 @@
 import type { PortfolioData, Project } from '@/lib/portfolio';
-import { IDS, LAST_UPDATED, PERSON, SITE_DESCRIPTION, SITE_DESCRIPTION_AR, SITE_TITLE, SITE_TITLE_AR, SITE_URL } from '@/lib/site';
+import { IDS, LAST_UPDATED, PERSON, SITE_DESCRIPTION, SITE_DESCRIPTION_AR, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 // Schema.org graph for the home page: ProfilePage → Person, inside the WebSite.
 // Every fact comes from lib/site.ts or data/portfolio.json — nothing here is invented.
-export function buildJsonLd(data: PortfolioData, lang: 'en' | 'ar' = 'en') {
-  const ar = lang === 'ar';
-  const pageUrl = ar ? `${SITE_URL}/ar` : SITE_URL;
-  const pageId = ar ? `${pageUrl}#profilepage` : IDS.profilePage;
+export function buildJsonLd(data: PortfolioData) {
   const current = data.experience.find((e) => e.dates.includes('Present'));
 
   const person = {
@@ -14,9 +11,14 @@ export function buildJsonLd(data: PortfolioData, lang: 'en' | 'ar' = 'en') {
     '@id': IDS.person,
     name: PERSON.name,
     alternateName: PERSON.alternateName,
-    jobTitle: PERSON.jobTitle,
+    givenName: 'Ameer',
+    familyName: 'Lami',
     image: `${SITE_URL}/opengraph-image`,
-    description: data.summary,
+    jobTitle: PERSON.jobTitle,
+    description: [
+      { '@value': data.summary, '@language': 'en' },
+      { '@value': SITE_DESCRIPTION_AR, '@language': 'ar' },
+    ],
     url: SITE_URL,
     mainEntityOfPage: { '@id': IDS.profilePage },
     email: `mailto:${PERSON.email}`,
@@ -51,16 +53,16 @@ export function buildJsonLd(data: PortfolioData, lang: 'en' | 'ar' = 'en') {
         name: PERSON.name,
         alternateName: PERSON.nameAr,
         description: SITE_DESCRIPTION,
-        inLanguage: ['en', 'ar'],
+        inLanguage: 'en',
         publisher: { '@id': IDS.person },
       },
       {
         '@type': 'ProfilePage',
-        '@id': pageId,
-        url: pageUrl,
-        name: ar ? SITE_TITLE_AR : SITE_TITLE,
-        description: ar ? SITE_DESCRIPTION_AR : SITE_DESCRIPTION,
-        inLanguage: lang,
+        '@id': IDS.profilePage,
+        url: SITE_URL,
+        name: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        inLanguage: 'en',
         isPartOf: { '@id': IDS.website },
         dateModified: LAST_UPDATED,
         mainEntity: { '@id': IDS.person },
