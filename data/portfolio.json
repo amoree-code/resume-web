@@ -226,19 +226,6 @@
     },
     {
       "idx": "PRJ-07",
-      "title": "Kar Dashboard",
-      "category": "Product",
-      "desc": "Admin dashboard for a ride-hailing platform — multi-tenant, localized in English, Arabic and Sorani, with Mapbox maps.",
-      "tags": [
-        "React 19",
-        "Vite",
-        "TanStack Query",
-        "shadcn/ui",
-        "Mapbox GL"
-      ]
-    },
-    {
-      "idx": "PRJ-08",
       "title": "Tajer Baghdad",
       "category": "Gov",
       "desc": "Certificate of Origin portal for Baghdad traders — an Arabic-first, right-to-left interface.",
@@ -250,7 +237,7 @@
       ]
     },
     {
-      "idx": "PRJ-09",
+      "idx": "PRJ-08",
       "title": "EPMS Dashboard",
       "category": "Product",
       "desc": "Internal dashboard for LightRing built on a typed OpenAPI client, with i18next localization.",
@@ -263,7 +250,7 @@
       ]
     },
     {
-      "idx": "PRJ-10",
+      "idx": "PRJ-09",
       "title": "Dynamic Resume Platform",
       "category": "Personal",
       "desc": "A dynamic resume platform: a NestJS + Prisma API with a Next.js front end.",
