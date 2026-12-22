@@ -1,102 +1,78 @@
-"use client";
+'use client';
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitReveal from "./split-reveal";
-import type { SkillGroup } from "@/lib/portfolio";
+import { useEffect, useRef, useState } from 'react';
+import SplitReveal from './split-reveal';
+import { reducedMotion } from '@/lib/stage';
+import type { SkillGroup } from '@/lib/portfolio';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const GROUP_ICONS: Record<string, string> = {
-  Languages: "M8 5 3 12l5 7M16 5l5 7-5 7M13 4l-2 16",
-  "Front-end": "M4 5h16v11H4z M4 19h16 M9 8l3 3-3 3 M15 8l-3 3 3 3",
-  "UI Libraries": "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",
-  "Back-end": "M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01",
-  Databases:
-    "M4 5c0-1.1 3.6-2 8-2s8 .9 8 2-3.6 2-8 2-8-.9-8-2Z M4 5v14c0 1.1 3.6 2 8 2s8-.9 8-2V5 M4 12c0 1.1 3.6 2 8 2s8-.9 8-2",
-  Localization: "M3 12h18 M12 3a14 14 0 0 1 0 18 M12 3a14 14 0 0 0 0 18 M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18",
-  Tools: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
-};
-
+/** The stack as a tiled planet with the tool names in orbit. Pick a group to light its names. */
 export default function Languages({ skillGroups }: { skillGroups: SkillGroup[] }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
+  const orbit = useRef<HTMLDivElement>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const words = skillGroups.flatMap((g, group) => g.items.map((name) => ({ name, group })));
 
   useEffect(() => {
-    if (!sectionRef.current || !listRef.current) return;
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const ctx = gsap.context(() => {
-      const rows = gsap.utils.toArray<HTMLElement>(".lang-row");
-      rows.forEach((row) => {
-        const icon = row.querySelector(".lang-icon");
-        const chips = row.querySelectorAll(".lang-chip");
-        if (reduceMotion) {
-          gsap.set([icon, ...Array.from(chips)], { opacity: 1, scale: 1, y: 0 });
-          return;
-        }
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: row,
-              start: "top 82%",
-              toggleActions: "play none none reverse",
-            },
-          })
-          .fromTo(
-            icon,
-            { opacity: 0, scale: 0.5, rotate: -15 },
-            { opacity: 1, scale: 1, rotate: 0, duration: 0.5, ease: "back.out(1.7)" }
-          )
-          .fromTo(
-            chips,
-            { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.06 },
-            "-=0.25"
-          );
+    const el = orbit.current;
+    if (!el) return;
+    const items = [...el.children] as HTMLElement[];
+    const still = reducedMotion();
+    let raf = 0;
+    let visible = false;
+
+    const draw = (ms: number) => {
+      const r = Math.min(el.clientWidth, el.clientHeight) * (el.clientWidth < 600 ? 0.4 : 0.47);
+      const turn = still ? 0.4 : ms * 0.00016;
+      const tilt = 0.32;
+      items.forEach((word, i) => {
+        // even spread over a sphere, so names rarely meet
+        const y = 1 - ((i + 0.5) / items.length) * 2;
+        const ring = Math.sqrt(1 - y * y);
+        const a = i * 2.399963 + turn;
+        const x = Math.cos(a) * ring;
+        const z0 = Math.sin(a) * ring;
+        const yy = y * Math.cos(tilt) - z0 * Math.sin(tilt);
+        const z = y * Math.sin(tilt) + z0 * Math.cos(tilt);
+        const near = (z + 1) / 2;
+        word.style.transform = `translate(-50%,-50%) translate3d(${(x * r * 1.06).toFixed(1)}px,${(yy * r).toFixed(1)}px,0) scale(${(0.62 + near * 0.5).toFixed(3)})`;
+        word.style.setProperty('--near', Math.max(0, near * 1.7 - 0.7).toFixed(3));
+        word.style.zIndex = `${Math.round(near * 100)}`;
       });
-    }, sectionRef);
-    return () => ctx.revert();
+      if (!still && visible) raf = requestAnimationFrame(draw);
+    };
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      if (visible) raf = requestAnimationFrame(draw);
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
-    <section ref={sectionRef} className="container section" style={{ position: "relative" }}>
-      <div className="section-head">
-        <div>
-          <p className="eyebrow" style={{ margin: "0 0 12px" }}>Stack</p>
-          <SplitReveal className="section-title" text={"Languages & *tools.*"} />
-        </div>
+    <section id="skills" className="skills wrap" data-scene="globe">
+      <div className="skills-copy">
+        <SplitReveal className="title" text="The *stack*" />
+        <ul className="skills-list" onMouseLeave={() => setPicked(null)}>
+          {skillGroups.map((g, i) => (
+            <li key={g.label}>
+              <button type="button" aria-pressed={picked === i} onMouseEnter={() => setPicked(i)} onFocus={() => setPicked(i)} onBlur={() => setPicked(null)} onClick={() => setPicked(i)}>
+                <span className="skills-label">{g.label}</span>
+                <span className="skills-items">{g.items.join(', ')}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <div ref={listRef} className="lang-list">
-        {skillGroups.map((g) => (
-          <div key={g.label} className="lang-row">
-            <svg
-              className="lang-icon"
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="var(--accent)"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d={GROUP_ICONS[g.label] ?? "M4 12h16"} />
-            </svg>
-            <div className="eyebrow lang-label">{g.label}</div>
-            <div className="lang-chips">
-              {g.items.map((sk) => (
-                <span key={sk} className="lang-chip mono">
-                  {sk}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
+      <div className="skills-box" data-box aria-hidden="true">
+        <div ref={orbit} className="orbit-words" data-picked={picked !== null}>
+          {words.map((w) => (
+            <span key={`${w.group}-${w.name}`} data-on={picked === w.group}>{w.name}</span>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -7,11 +7,10 @@ export default function CvDownloadButton() {
       href={RESUME_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="btn btn-ghost cv-download-btn"
+      className="btn btn-turquoise"
       data-magnetic
     >
       <svg
-        className="cv-download-icon"
         width="16"
         height="16"
         viewBox="0 0 24 24"

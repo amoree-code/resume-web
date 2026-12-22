@@ -1,164 +1,115 @@
-"use client";
+'use client';
 
-import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import SplitReveal from "./split-reveal";
-import type { Project } from "@/lib/portfolio";
-import { RESUME_URL } from "@/lib/contact";
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SplitReveal from './split-reveal';
+import Star from './star';
+import { clamp01, dwell, reducedMotion, scrollToStep } from '@/lib/stage';
+import type { Project } from '@/lib/portfolio';
 
-// Fewest slots around the ring: with fewer cards they sit on an arc and do not wrap.
-const MIN_SLOTS = 8;
-const DRAG_STEP = 90;
+gsap.registerPlugin(ScrollTrigger);
 
+const GLAZES = ['gold', 'turquoise', 'cream'];
+
+/** Projects hang one behind another in a tiled passage; scrolling flies through them. */
 export default function Work({ projects }: { projects: Project[] }) {
-  const [category, setCategory] = useState("All");
-  // unbounded on purpose, so the ring keeps turning the same way past the last card
-  const [turn, setTurn] = useState(0);
-  const drag = useRef<number | null>(null);
+  const section = useRef<HTMLElement>(null);
+  const cards = useRef<(HTMLElement | null)[]>([]);
+  const [at, setAt] = useState(0);
+  const n = projects.length;
 
-  const categories = useMemo(
-    () => ["All", ...Array.from(new Set(projects.map((p) => p.category)))],
-    [projects]
-  );
-  const visible = category === "All" ? projects : projects.filter((p) => p.category === category);
+  useEffect(() => {
+    if (reducedMotion()) return;
+    const fly = (progress: number) => {
+      const pos = dwell(progress * (n - 1));
+      cards.current.forEach((card, i) => {
+        if (!card) return;
+        const d = i - pos;
+        const side = i % 2 ? 1 : -1;
+        const ahead = Math.max(0, d);
+        const gone = Math.max(0, -d);
+        // slabs with sub-products leave gaps, so the next one waits until the move starts
+        const wait = projects[i - 1]?.parts ? 0.7 : 1;
+        const shown = d >= 0 ? 1 - clamp01((d - wait) / 0.25) : 1 - clamp01((gone - 0.55) / 0.1);
+        card.style.transform = `translate3d(${side * (Math.min(ahead, 1) * 34 + gone * 105)}vw, ${-ahead * 7}vh, ${-ahead * 1150 + gone * 880}px) rotateY(${-side * Math.min(ahead, 1) * 28 + side * gone * 34}deg)`;
+        card.style.opacity = `${shown}`;
+        card.style.visibility = shown > 0.01 ? 'visible' : 'hidden';
+        card.style.zIndex = `${n - i}`;
+        card.style.setProperty('--open', `${clamp01(1 - Math.abs(d) * 2)}`);
+        card.dataset.current = `${Math.abs(d) < 0.5}`;
+      });
+      setAt(Math.round(pos));
+    };
+    fly(0);
+    const st = ScrollTrigger.create({
+      trigger: section.current,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => fly(self.progress),
+      onRefresh: (self) => fly(self.progress),
+    });
+    return () => st.kill();
+  }, [n, projects]);
 
-  const count = visible.length;
-  const wraps = count >= MIN_SLOTS;
-  const step = 360 / Math.max(count, MIN_SLOTS);
-  const active = ((turn % count) + count) % count;
-
-  const go = (by: number) =>
-    setTurn((t) => (wraps ? t + by : Math.min(count - 1, Math.max(0, t + by))));
-  // shortest way round to card i
-  const goTo = (i: number) => {
-    let by = i - active;
-    if (wraps && Math.abs(by) > count / 2) by -= Math.sign(by) * count;
-    go(by);
-  };
-
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === "ArrowRight") go(1);
-    if (e.key === "ArrowLeft") go(-1);
-  };
-  const onMove = (e: PointerEvent) => {
-    if (drag.current === null) return;
-    const dx = e.clientX - drag.current;
-    if (Math.abs(dx) < DRAG_STEP) return;
-    drag.current = e.clientX;
-    go(dx < 0 ? 1 : -1);
-  };
-  const endDrag = () => {
-    drag.current = null;
+  const go = (i: number) => {
+    if (section.current && !reducedMotion()) scrollToStep(section.current, Math.min(n - 1, Math.max(0, i)), n);
   };
 
   return (
-    <section id="work" className="container section">
-      <div className="section-head">
-        <div>
-          <p className="eyebrow" style={{ margin: "0 0 12px" }}>03 — Selected work</p>
-          <SplitReveal className="section-title" text="Real scale, *real users.*" />
-        </div>
-        <div className="work-filters" role="group" aria-label="Filter projects">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              aria-pressed={category === cat}
-              onClick={() => {
-                setCategory(cat);
-                setTurn(0);
-              }}
-              className="work-filter"
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div
-        className="orbit"
-        role="group"
-        aria-roledescription="carousel"
-        aria-label="Projects"
-        tabIndex={0}
-        onKeyDown={onKey}
-        onPointerDown={(e) => {
-          drag.current = e.clientX;
-        }}
-        onPointerMove={onMove}
-        onPointerUp={endDrag}
-        onPointerLeave={endDrag}
-      >
-        <div
-          className="orbit-spin"
-          style={{ transform: `translateZ(calc(var(--orbit-r) * -1)) rotateY(${-turn * step}deg)` }}
-        >
-          {visible.map((p, i) => (
-            <article
-              key={p.idx}
-              className="orbit-card"
-              data-front={i === active}
-              style={{ transform: `rotateY(${i * step}deg) translateZ(var(--orbit-r))` }}
-              onClick={() => i !== active && goTo(i)}
-              onFocus={() => i !== active && goTo(i)}
-            >
-              <div className="work-card-top">
-                <span className="work-chip mono">{p.category}</span>
-                <span className="mono work-idx">{p.idx}</span>
+    <section
+      id="work"
+      ref={section}
+      className="work"
+      data-scene="tunnel"
+      style={{ '--n': n } as React.CSSProperties}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') go(at + 1);
+        if (e.key === 'ArrowLeft') go(at - 1);
+      }}
+    >
+      <div className="work-stage" data-box>
+        <SplitReveal className="title work-title" text="Selected *work*" />
+        <div className="fly">
+          {projects.map((p, i) => (
+            <article key={p.idx} ref={(el) => { cards.current[i] = el; }} className={`fly-card glaze-${GLAZES[i % 3]}`} data-parts={!!p.parts}>
+              <div className="fly-main slab">
+                <h3>{p.title}</h3>
+                <p className="fly-desc">{p.desc}</p>
+                {p.metric && <p className="fly-metric"><strong>{p.metric}</strong> {p.metricLabel}</p>}
+                <p className="fly-tags">{p.tags.join(', ')}</p>
+                {p.link && (
+                  <a className="fly-link" href={p.link} target="_blank" rel="noreferrer" aria-label={`Visit ${p.title}`}>Visit site</a>
+                )}
               </div>
-              {p.metric && (
-                <div className="work-metric">
-                  {p.metric}
-                  <span className="mono">{p.metricLabel}</span>
-                </div>
-              )}
-              <h3 className="work-title">{p.title}</h3>
-              <p className="work-desc">{p.desc}</p>
               {p.parts && (
-                <ul className="orbit-parts">
-                  {p.parts.map((part) => (
-                    <li key={part.name}>
-                      <strong>{part.name}</strong>
-                      <span>{part.desc}</span>
+                <ul className="fly-parts">
+                  {p.parts.map((part, k) => (
+                    <li key={part.name} className="slab" style={{ '--k': k } as React.CSSProperties}>
+                      <h4>{part.name}</h4>
+                      <p>{part.desc}</p>
                     </li>
                   ))}
                 </ul>
               )}
-              <div className="work-foot">
-                {p.tags.map((tag) => (
-                  <span key={tag} className="work-tag mono">
-                    {tag}
-                  </span>
-                ))}
-                {p.link && (
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="work-link"
-                    aria-label={`Visit ${p.title} live`}
-                  >
-                    Visit live <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-              </div>
             </article>
           ))}
         </div>
-      </div>
-
-      <div className="orbit-nav">
-        <button type="button" className="btn btn-ghost" onClick={() => go(-1)} aria-label="Previous project">←</button>
-        <span className="mono" aria-live="polite">
-          {active + 1} / {count} · {visible[active].title}
-        </span>
-        <button type="button" className="btn btn-ghost" onClick={() => go(1)} aria-label="Next project">→</button>
-      </div>
-
-      <div style={{ textAlign: "center", marginTop: 36 }}>
-        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-          Full project history in the resume →
-        </a>
+        <div className="work-nav" role="group" aria-label="Projects">
+          <button type="button" className="work-arrow" aria-label="Previous project" disabled={at === 0} onClick={() => go(at - 1)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+          </button>
+          <div className="steps">
+            {projects.map((p, i) => (
+              <button key={p.idx} type="button" aria-label={p.title} title={p.title} aria-current={at === i ? 'true' : undefined} onClick={() => go(i)}>
+                <Star size={20} />
+              </button>
+            ))}
+          </div>
+          <button type="button" className="work-arrow" aria-label="Next project" disabled={at === n - 1} onClick={() => go(at + 1)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+        </div>
       </div>
     </section>
   );

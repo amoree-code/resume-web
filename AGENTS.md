@@ -26,7 +26,7 @@ Personal portfolio/resume site for Ameer Abdulkareem Jabbar Lami (front-end deve
 - `data/portfolio.json` — single source of truth for content (stats, skillGroups, projects, experience). Edit this to change resume content, not the components.
 - `lib/portfolio.ts` — typed accessor (`getPortfolioData`) over `data/portfolio.json`; types (`Stat`, `Project`, `Experience`, etc.) defined here.
 - `app/api/portfolio/route.ts` — GET endpoint exposing the same JSON, `revalidate = 3600`.
-- `app/components/` — one file per page section/effect (`hero.tsx`, `work.tsx`, `experience.tsx`, `cube-scene.tsx` + `cube-scene-lazy.tsx` for the 3D piece, `particle-field.tsx`, `parallax.tsx`, `reveal.tsx`/`hero-reveal.tsx` for scroll animations).
+- `app/components/` — one file per page section (`hero.tsx`, `about.tsx`, `languages.tsx`, `experience.tsx`, `work.tsx`, `education.tsx`, `contact.tsx`) plus the tile canvas (`scene-3d.tsx`, loaded by `scene-3d-lazy.tsx`). Shapes and scroll maths are in `lib/formations.ts`, `lib/tile-field.ts`, `lib/stage.ts`; rules in `DESIGN.md`.
 - 3D/animation stack: `three` + `@react-three/fiber` + `@react-three/drei` for WebGL scenes, `gsap`/`framer-motion`/`lenis` for scroll and motion effects.
 
 ## Conventions

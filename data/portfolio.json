@@ -267,7 +267,7 @@
       "role": "Front-end Developer",
       "dates": "Sep 2025 – Present",
       "points": [
-        "Build and maintain responsive dashboards and landing pages for the company's client platforms — RCCM, Riyada and Karwatt",
+        "Build and maintain responsive dashboards and landing pages for the company's client platforms, including RCCM, Riyada and the Karwatt landing page",
         "Built the agent dashboard of the Technical Support System (live chat, tickets, 4-language i18n) and now building its Web SDK",
         "Work with designers on pixel-perfect UI, cross-browser and mobile-first; React 19, Vite, TanStack, Tailwind, shadcn/ui and Next.js"
       ]

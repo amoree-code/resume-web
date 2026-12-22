@@ -4,7 +4,7 @@
 export const SITE_URL = 'https://cv-ameer.vercel.app';
 
 // Bump when the page content changes — drives sitemap <lastmod> and ProfilePage dateModified.
-export const LAST_UPDATED = '2026-11-15';
+export const LAST_UPDATED = '2026-12-22';
 
 // Verified profiles only.
 export const PROFILES = {
