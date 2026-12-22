@@ -1,15 +1,39 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SectionMark from './section-mark';
 import SplitReveal from './split-reveal';
-import { reducedMotion } from '@/lib/stage';
+import Star from './star';
+import Words from './words';
+import { dwell, reducedMotion, scrollToStep } from '@/lib/stage';
 import type { SkillGroup } from '@/lib/portfolio';
 
-/** The stack as a tiled planet with the tool names in orbit. Pick a group to light its names. */
+gsap.registerPlugin(ScrollTrigger);
+
+/** The stack as a tiled planet with the tool names in orbit. Scrolling lights one group at a time. */
 export default function Languages({ skillGroups }: { skillGroups: SkillGroup[] }) {
   const orbit = useRef<HTMLDivElement>(null);
-  const [picked, setPicked] = useState<number | null>(null);
+  const section = useRef<HTMLElement>(null);
+  const [step, setStep] = useState<number | null>(null);
+  const [hover, setHover] = useState<number | null>(null);
+  const picked = hover ?? step;
+  const n = skillGroups.length;
   const words = skillGroups.flatMap((g, group) => g.items.map((name) => ({ name, group })));
+
+  useEffect(() => {
+    if (reducedMotion()) return;
+    const set = (progress: number) => setStep(Math.round(dwell(progress * (n - 1))));
+    const st = ScrollTrigger.create({
+      trigger: section.current,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => { set(self.progress); setHover(null); },
+      onRefresh: (self) => set(self.progress),
+    });
+    return () => st.kill();
+  }, [n]);
 
   useEffect(() => {
     const el = orbit.current;
@@ -52,26 +76,39 @@ export default function Languages({ skillGroups }: { skillGroups: SkillGroup[] }
     };
   }, []);
 
+  const go = (i: number) => {
+    if (reducedMotion()) setHover(i);
+    else if (section.current) scrollToStep(section.current, i, n);
+  };
+
   return (
-    <section id="skills" className="skills wrap" data-scene="globe">
-      <div className="skills-copy">
-        <SplitReveal className="title" text="The *stack*" />
-        <ul className="skills-list" onMouseLeave={() => setPicked(null)}>
-          {skillGroups.map((g, i) => (
-            <li key={g.label}>
-              <button type="button" aria-pressed={picked === i} onMouseEnter={() => setPicked(i)} onFocus={() => setPicked(i)} onBlur={() => setPicked(null)} onClick={() => setPicked(i)}>
-                <span className="skills-label">{g.label}</span>
-                <span className="skills-items">{g.items.join(', ')}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="skills-box" data-box aria-hidden="true">
-        <div ref={orbit} className="orbit-words" data-picked={picked !== null}>
-          {words.map((w) => (
-            <span key={`${w.group}-${w.name}`} data-on={picked === w.group}>{w.name}</span>
-          ))}
+    <section id="skills" ref={section} className="skills" data-scene="globe" style={{ '--n': n } as React.CSSProperties}>
+      <div className="skills-stage wrap">
+        <div className="skills-copy">
+          <SectionMark no={2} label="Skills" />
+          <SplitReveal className="title" text="The *stack* I build with" />
+          <ul className="skills-list" onMouseLeave={() => setHover(null)}>
+            {skillGroups.map((g, i) => (
+              <li key={g.label} data-on={picked === i}>
+                <button type="button" aria-current={picked === i ? 'true' : undefined} onMouseEnter={() => setHover(i)} onClick={() => go(i)}>
+                  <span className="skills-label"><Words by="letter" text={g.label} /></span>
+                  <span className="skills-items"><span><Words when="parent" text={g.items.join(', ')} /></span></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="steps skills-steps" role="group" aria-label="Skill groups">
+            {skillGroups.map((g, i) => (
+              <button key={g.label} type="button" aria-label={g.label} aria-current={picked === i ? 'true' : undefined} onClick={() => go(i)}><Star size={20} /></button>
+            ))}
+          </div>
+        </div>
+        <div className="skills-box" data-box aria-hidden="true">
+          <div ref={orbit} className="orbit-words" data-picked={picked !== null}>
+            {words.map((w) => (
+              <span key={`${w.group}-${w.name}`} data-on={picked === w.group}>{w.name}</span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

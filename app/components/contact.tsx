@@ -1,4 +1,6 @@
+import SectionMark from './section-mark';
 import SplitReveal from './split-reveal';
+import Words from './words';
 import { CONTACT_LINKS } from '@/lib/contact';
 
 const href = (label: string) => CONTACT_LINKS.find((l) => l.label === label)!.href;
@@ -17,8 +19,9 @@ export default function Contact() {
     <section id="contact" className="contact" data-scene="gate">
       <div className="contact-gate" data-box>
         <div className="contact-opening">
-          <SplitReveal className="title" text="Let's build *something*" />
-          <p>Open to front-end and full-stack roles, remote or on-site. Reach out and I&apos;ll get back within a day.</p>
+          <SectionMark no={6} label="Contact" />
+          <SplitReveal className="title" text="Let's work *together*" />
+          <p><Words text="Open to front-end and full stack roles, remote or on-site. Send me a message and I will reply within a day." /></p>
           <a href={EMAIL} className="btn btn-gold contact-email" data-magnetic>{EMAIL.replace('mailto:', '')}</a>
           <nav id="keep-in-touch" aria-label="Other contact links" className="contact-links">
             {LINKS.map((l) => (

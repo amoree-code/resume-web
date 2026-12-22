@@ -3,17 +3,24 @@ import portfolioData from '@/data/portfolio.json';
 export type Stat = { num: string; label: string };
 export type Service = { title: string; description: string };
 export type SkillGroup = { label: string; items: string[] };
+export type ProjectLink = { label: string; href: string };
+/** a sub-product of a grouped project, e.g. dashboard, SDK, landing page */
+export type ProjectPart = { name: string; desc: string; tags: string[]; highlights: string[]; link?: string };
 export type Project = {
   idx: string;
+  slug: string;
   title: string;
   category: string;
+  /** where it was built */
+  context: string;
   desc: string;
   tags: string[];
-  link?: string;
   metric?: string;
   metricLabel?: string;
-  /** sub-products of a grouped project, e.g. dashboard, SDK, landing page */
-  parts?: { name: string; desc: string }[];
+  links?: ProjectLink[];
+  /** what was built; grouped projects list this per part instead */
+  highlights?: string[];
+  parts?: ProjectPart[];
 };
 export type Experience = {
   company: string;
@@ -39,3 +46,5 @@ export type PortfolioData = {
 export function getPortfolioData(): PortfolioData {
   return portfolioData as PortfolioData;
 }
+
+export const partSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');

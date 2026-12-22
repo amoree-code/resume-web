@@ -14,6 +14,11 @@ section. `/design` shows the live parts.
 - **Type.** Rakkas for headings, Readex Pro for everything else. Both cover Latin and Arabic.
 - **Depth is real.** Slabs and buttons have a solid lower edge and press down. Letters, drum,
   stairs and project cards use CSS 3D transforms.
+- **Text moves, one driver each.** Headings: `SplitReveal` (GSAP). Body text, names and tags: `Words`
+  (CSS, by word or letter; inside the drum, cards and slabs it waits for `data-on`/`data-current`).
+  Project details: `ScrollText`, lit by scroll. Hero: `WordCycle`. Never stack two on one element.
+- **Numbers.** Every section opens with `SectionMark`: number, drawn line, name.
+- **Bars are quiet.** The dock and the project arrows are plain round bars; one gold pill marks the place.
 - **Reduced motion.** No autoplay, no scroll-driven movement: tiles cut from shape to shape and
   the drum and the tunnel become plain lists.
 
@@ -22,7 +27,7 @@ section. `/design` shows the live parts.
 | What | File |
 |---|---|
 | Tokens and all layout | `app/globals.css` |
-| The ten shapes | `lib/formations.ts` |
+| The twelve shapes | `lib/formations.ts` |
 | Morphing, pointer, opening | `lib/tile-field.ts` |
 | Canvas, light, glaze | `app/components/scene-3d.tsx` |
 | Scroll steps shared by DOM and canvas | `lib/stage.ts` |

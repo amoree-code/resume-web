@@ -1,8 +1,9 @@
-import SplitReveal from './split-reveal';
+import Link from 'next/link';
+import HeroTitle from './hero-title';
+import Words from './words';
 import CountUp from './count-up';
 import CvDownloadButton from './cv-download-button';
 import { CONTACT_LINKS } from '@/lib/contact';
-import { PERSON } from '@/lib/site';
 import type { Stat } from '@/lib/portfolio';
 
 const HERO_LINKS = CONTACT_LINKS.filter((l) => l.label !== 'Phone');
@@ -12,21 +13,12 @@ export default function Hero({ stats }: { stats: Stat[] }) {
     <section id="top" className="hero" data-scene="wall">
       <div className="hero-wall" data-box aria-hidden="true" />
       <div className="wrap hero-inner">
-        <SplitReveal
-          as="h1"
-          trigger="mount"
-          delay={0.35}
-          className="hero-title"
-          text="I build the dashboards *governments run on.*"
-          label={`${PERSON.name}, ${PERSON.shortTitle}: I build the dashboards governments run on.`}
-          prefix={<span className="hero-name" aria-hidden="true">{PERSON.name}, {PERSON.shortTitle}</span>}
-        />
-        <p className="hero-lead rise" style={{ '--d': '0.9s' } as React.CSSProperties}>
-          Front-end specialized full-stack developer. Two years shipping React and Next.js products
-          in English and Arabic, from 1.5M-record ministry systems to real-time SaaS chat.
+        <HeroTitle />
+        <p className="hero-lead">
+          <Words delay={1.1} text="Front-end-focused Full Stack Developer with 2 years of experience in React, Next.js and TypeScript. I build multilingual dashboards and real-time products, designed for scale and made to be easy to use." />
         </p>
-        <div className="hero-actions rise" style={{ '--d': '1.05s' } as React.CSSProperties}>
-          <a href="#work" className="btn btn-gold" data-magnetic>View work</a>
+        <div className="hero-actions rise" style={{ '--d': '1.5s' } as React.CSSProperties}>
+          <Link href="/#work" className="btn btn-gold" data-magnetic>View projects</Link>
           <CvDownloadButton />
           <nav aria-label="Social links" className="hero-social">
             {HERO_LINKS.map((link) => (
@@ -44,15 +36,15 @@ export default function Hero({ stats }: { stats: Stat[] }) {
             ))}
           </nav>
         </div>
-        <dl className="hero-stats rise" style={{ '--d': '1.2s' } as React.CSSProperties}>
+        <dl className="hero-stats rise" style={{ '--d': '1.7s' } as React.CSSProperties}>
           {stats.map((s) => (
             <div key={s.label}>
               <dt>{s.label}</dt>
-              <dd><CountUp value={s.num} delay={1.2} /></dd>
+              <dd><CountUp value={s.num} delay={1.7} /></dd>
             </div>
           ))}
         </dl>
-        <p className="hero-status rise" style={{ '--d': '1.35s' } as React.CSSProperties}>Available for work in Baghdad, Iraq</p>
+        <p className="hero-status rise" style={{ '--d': '1.9s' } as React.CSSProperties}>Available for work in Baghdad, Iraq</p>
       </div>
     </section>
   );

@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Link from 'next/link';
 import SplitReveal from './split-reveal';
-import Star from './star';
+import Words from './words';
 import { clamp01, dwell, reducedMotion, scrollToStep } from '@/lib/stage';
-import type { Project } from '@/lib/portfolio';
+import { partSlug, type Project } from '@/lib/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,25 +70,32 @@ export default function Work({ projects }: { projects: Project[] }) {
       }}
     >
       <div className="work-stage" data-box>
-        <SplitReveal className="title work-title" text="Selected *work*" />
+        <div className="work-title">
+          <span className="mark-no" aria-hidden="true">04</span>
+          <span className="mark-line" aria-hidden="true" />
+          <SplitReveal text="Selected *projects*" />
+        </div>
         <div className="fly">
           {projects.map((p, i) => (
             <article key={p.idx} ref={(el) => { cards.current[i] = el; }} className={`fly-card glaze-${GLAZES[i % 3]}`} data-parts={!!p.parts}>
               <div className="fly-main slab">
-                <h3>{p.title}</h3>
-                <p className="fly-desc">{p.desc}</p>
+                <h3><Words by="letter" when="parent" text={p.title} /></h3>
+                <p className="fly-desc"><Words when="parent" delay={0.15} text={p.desc} /></p>
                 {p.metric && <p className="fly-metric"><strong>{p.metric}</strong> {p.metricLabel}</p>}
-                <p className="fly-tags">{p.tags.join(', ')}</p>
-                {p.link && (
-                  <a className="fly-link" href={p.link} target="_blank" rel="noreferrer" aria-label={`Visit ${p.title}`}>Visit site</a>
-                )}
+                <p className="fly-tags"><Words when="parent" delay={0.3} text={p.tags.join(', ')} /></p>
+                <p className="fly-links">
+                  <Link className="fly-open" href={`/projects/${p.slug}`} aria-label={`${p.title}: full details`}>Full details</Link>
+                  {p.links?.map((l) => (
+                    <a key={l.href} className="fly-link" href={l.href} target="_blank" rel="noreferrer" aria-label={`${p.title}: ${l.label}`}>{l.label}</a>
+                  ))}
+                </p>
               </div>
               {p.parts && (
                 <ul className="fly-parts">
                   {p.parts.map((part, k) => (
                     <li key={part.name} className="slab" style={{ '--k': k } as React.CSSProperties}>
-                      <h4>{part.name}</h4>
-                      <p>{part.desc}</p>
+                      <h4><Link href={`/projects/${p.slug}#${partSlug(part.name)}`}><Words by="letter" when="parent" delay={0.2 + k * 0.15} text={part.name} /></Link></h4>
+                      <p><Words when="parent" delay={0.35 + k * 0.15} text={part.desc} /></p>
                     </li>
                   ))}
                 </ul>
@@ -99,13 +107,7 @@ export default function Work({ projects }: { projects: Project[] }) {
           <button type="button" className="work-arrow" aria-label="Previous project" disabled={at === 0} onClick={() => go(at - 1)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
           </button>
-          <div className="steps">
-            {projects.map((p, i) => (
-              <button key={p.idx} type="button" aria-label={p.title} title={p.title} aria-current={at === i ? 'true' : undefined} onClick={() => go(i)}>
-                <Star size={20} />
-              </button>
-            ))}
-          </div>
+          <p className="work-count" aria-live="polite"><span className="work-name">{projects[at].title}</span> {at + 1} / {n}</p>
           <button type="button" className="work-arrow" aria-label="Next project" disabled={at === n - 1} onClick={() => go(at + 1)}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
           </button>

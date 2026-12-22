@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import { Color, Fog, type InstancedMesh } from 'three';
@@ -100,6 +101,7 @@ function hasWebGL() {
 
 export default function Scene3D() {
   const light = useSyncExternalStore(subscribeTheme, isLight, () => false);
+  const pathname = usePathname();
   const [ok] = useState(hasWebGL);
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!ok) return null;
@@ -122,7 +124,8 @@ export default function Scene3D() {
         <Lightformer intensity={3} position={[8, -1, 5]} rotation-y={-Math.PI / 3} scale={[2, 9, 1]} color="#ffd98a" />
       </Environment>
       <Atmosphere light={light} />
-      <Tiles still={still} light={light} />
+      {/* a new page has new shapes: rebuild the swarm for it */}
+      <Tiles key={pathname} still={still} light={light} />
     </Canvas>
   );
 }

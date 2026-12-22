@@ -22,7 +22,7 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 /** Scroll a stepped sticky section so that step `i` of `n` is on stage. */
 export function scrollToStep(section: HTMLElement, i: number, n: number) {
   const rect = section.getBoundingClientRect();
-  const top = window.scrollY + rect.top + (rect.height - window.innerHeight) * (i / (n - 1));
+  const top = window.scrollY + rect.top + (rect.height - window.innerHeight) * (n > 1 ? i / (n - 1) : 0);
   if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.1 });
   else window.scrollTo({ top });
 }

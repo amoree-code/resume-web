@@ -1,4 +1,4 @@
-import type { PortfolioData } from '@/lib/portfolio';
+import type { PortfolioData, Project } from '@/lib/portfolio';
 import { IDS, LAST_UPDATED, PERSON, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 // Schema.org graph for the home page: ProfilePage → Person, inside the WebSite.
@@ -63,6 +63,24 @@ export function buildJsonLd(data: PortfolioData) {
         primaryImageOfPage: `${SITE_URL}/opengraph-image`,
       },
       person,
+    ],
+  };
+}
+
+/** A project page: the work, its author, and the way back home. */
+export function buildProjectJsonLd(p: Project) {
+  const url = `${SITE_URL}/projects/${p.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'CreativeWork', '@id': `${url}#work`, url, name: p.title, description: p.desc, keywords: p.tags.join(', '), creator: { '@id': IDS.person, '@type': 'Person', name: PERSON.name } },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: PERSON.name, item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: p.title, item: url },
+        ],
+      },
     ],
   };
 }

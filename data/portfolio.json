@@ -1,5 +1,5 @@
 {
-  "summary": "Front-end-focused Full Stack Developer with 2 years of experience building production web applications for government, enterprise, and SaaS products — React, Next.js, Vue.js, TypeScript, WebSocket systems, role-based access control, and multilingual RTL interfaces, with practical back-end experience in Node.js, NestJS, and SQL databases.",
+  "summary": "Front-end-focused Full Stack Developer with 2 years of experience building production web applications for government, enterprise, and SaaS products: React, Next.js, Vue.js, TypeScript, WebSocket systems, role-based access control, and multilingual RTL interfaces, with practical back-end experience in Node.js, NestJS, and SQL databases.",
   "stats": [
     {
       "num": "1.5M+",
@@ -21,19 +21,27 @@
   "services": [
     {
       "title": "Dashboards at scale",
-      "description": "Control panels over millions of records — large tables, approval workflows, and role-based access with dozens of roles and fine-grained permission levels."
+      "description": "Control panels over millions of records: large tables, approval workflows, and access control with dozens of roles and fine-grained permissions."
     },
     {
       "title": "Real-time systems",
-      "description": "WebSocket live chat and ticketing integrated into 10+ production platforms, live room and inventory availability, and embeddable widgets that run on any host site."
+      "description": "WebSocket live chat and ticketing integrated into 10+ production platforms, live room and inventory availability, and widgets that run on any website."
+    },
+    {
+      "title": "Problem solving",
+      "description": "Fifty roles, multi-step reviews and years of records become clear screens. I break the problem into small parts, find the real cause and fix it there."
     },
     {
       "title": "Arabic-first, multilingual UI",
-      "description": "RTL and LTR from one codebase, localized in Arabic, English, Sorani, and Kurmanji — planned from the first commit, not retrofitted."
+      "description": "Right-to-left and left-to-right from one codebase, in Arabic, English, Sorani and Kurmanji. Planned from the first commit, not added later."
+    },
+    {
+      "title": "From design to production",
+      "description": "Designs become responsive, reusable components: mobile-first, tested across browsers, and tuned for speed and search engines."
     },
     {
       "title": "Full stack when it's needed",
-      "description": "Node.js, NestJS, Express, and Prisma over PostgreSQL, MySQL, or MongoDB — so the API and the interface on top of it are designed together."
+      "description": "Node.js, NestJS, Express and Prisma over PostgreSQL, MySQL or MongoDB, so the API and the interface are designed together."
     }
   ],
   "skillGroups": [
@@ -116,7 +124,7 @@
       "idx": "PRJ-01",
       "title": "StarDesk",
       "category": "SaaS",
-      "desc": "Technical Support System: a real-time customer communication platform.",
+      "desc": "Technical Support System: a real-time platform where support teams and customers talk.",
       "tags": [
         "React",
         "TypeScript",
@@ -126,18 +134,54 @@
       ],
       "metric": "10+",
       "metricLabel": "production platforms",
+      "slug": "stardesk",
+      "context": "StarSphere",
       "parts": [
         {
           "name": "Agent Dashboard",
-          "desc": "Live chat and ticketing for hundreds of daily tickets, in 4 languages."
+          "desc": "Live chat and ticketing for hundreds of daily tickets, in 4 languages.",
+          "tags": [
+            "React",
+            "TanStack Router & Query",
+            "WebSocket",
+            "shadcn/ui"
+          ],
+          "highlights": [
+            "Live chat between customers and agents over WebSocket, with typing indicators and recovery after a lost connection",
+            "Ticketing for hundreds of support tickets a day",
+            "Integrated into 10+ production platforms",
+            "Arabic, English, Sorani and Kurmanji, in both reading directions"
+          ]
         },
         {
-          "name": "Web SDK (in progress)",
-          "desc": "Embeddable TypeScript widget isolated in Shadow DOM."
+          "name": "Web SDK",
+          "desc": "Embeddable TypeScript chat widget isolated in Shadow DOM.",
+          "tags": [
+            "TypeScript",
+            "Preact",
+            "Shadow DOM",
+            "WebSocket"
+          ],
+          "highlights": [
+            "A support chat for any website, isolated in Shadow DOM so styles never leak in or out",
+            "Self-service answers, ticket creation, live chat and a rating when the ticket closes",
+            "Photo and file sharing inside the conversation",
+            "Designed for npm and CDN delivery"
+          ]
         },
         {
-          "name": "Landing Page (in progress)",
-          "desc": "Product site in Next.js with pricing and book-a-demo."
+          "name": "Landing Page",
+          "desc": "Product site in Next.js with pricing and book-a-demo.",
+          "tags": [
+            "Next.js",
+            "Tailwind CSS",
+            "shadcn/ui"
+          ],
+          "highlights": [
+            "Product site with pricing and a book-a-demo flow",
+            "Arabic and English content with full right-to-left layout",
+            "Built from the design file to responsive components"
+          ]
         }
       ]
     },
@@ -145,7 +189,7 @@
       "idx": "PRJ-02",
       "title": "Riyada",
       "category": "Gov",
-      "desc": "Entrepreneurship Directorate platform.",
+      "desc": "The platform of the Entrepreneurship Directorate: one admin dashboard and one public site.",
       "tags": [
         "React",
         "Vite",
@@ -153,17 +197,46 @@
         "Permissions",
         "ar/en"
       ],
-      "link": "https://riyada.iq/en",
       "metric": "500K+",
       "metricLabel": "users",
+      "slug": "riyada",
+      "context": "StarSphere",
+      "links": [
+        {
+          "label": "Visit Riyada",
+          "href": "https://riyada.iq/en"
+        }
+      ],
       "parts": [
         {
           "name": "Admin Dashboard",
-          "desc": "500,000+ users, dynamic roles across 15+ permission levels."
+          "desc": "500,000+ users, dynamic roles across 15+ permission levels.",
+          "tags": [
+            "React",
+            "Vite",
+            "React Query",
+            "Charts"
+          ],
+          "highlights": [
+            "Manages data for 500,000+ users",
+            "Dynamic roles across 15+ permission levels",
+            "Students, trainers, centers, groups, news and notifications in one panel",
+            "Filters, charts and Excel export for daily reporting"
+          ]
         },
         {
           "name": "Landing Page",
-          "desc": "Public site in Next.js, Arabic and English."
+          "desc": "Public site in Next.js, Arabic and English.",
+          "tags": [
+            "Next.js",
+            "i18n"
+          ],
+          "link": "https://riyada.iq/en",
+          "highlights": [
+            "Public site of the platform, in Arabic and English",
+            "News, articles, gallery and partner pages",
+            "Contact and submission forms connected to the API"
+          ]
         }
       ]
     },
@@ -178,9 +251,22 @@
         "Large tables",
         "Messaging"
       ],
-      "link": "https://e.mohesr.gov.iq/ar",
       "metric": "1.5M+",
-      "metricLabel": "student & project records"
+      "metricLabel": "student & project records",
+      "slug": "dashboard-entrepreneurship",
+      "context": "LightRing Technology",
+      "links": [
+        {
+          "label": "Visit site",
+          "href": "https://e.mohesr.gov.iq/ar"
+        }
+      ],
+      "highlights": [
+        "Control panel over 1.5M+ student and project records",
+        "Role-based access for 50+ user roles",
+        "A clear review workflow, from project creation to decision",
+        "Messaging between students and authorities, thousands of messages a day"
+      ]
     },
     {
       "idx": "PRJ-04",
@@ -195,7 +281,16 @@
         "Search"
       ],
       "metric": "85K+",
-      "metricLabel": "importer & exporter records"
+      "metricLabel": "importer & exporter records",
+      "slug": "archive-documents",
+      "context": "The Golden Castle",
+      "highlights": [
+        "85,000+ importer and exporter records with fast search",
+        "Separate panels for managers and employees",
+        "Access to documents controlled by 8 permission tiers",
+        "Archive reports and charts",
+        "The landing page of the platform"
+      ]
     },
     {
       "idx": "PRJ-05",
@@ -210,7 +305,21 @@
         "QR"
       ],
       "metric": "200+",
-      "metricLabel": "rooms tracked live"
+      "metricLabel": "rooms tracked live",
+      "slug": "hospital-system",
+      "context": "Freelance",
+      "links": [
+        {
+          "label": "Source code",
+          "href": "https://github.com/amoree-code/Hospital-System-Kafaat"
+        }
+      ],
+      "highlights": [
+        "Inventory organized the way the building is: floors, rooms, then items",
+        "Scan a QR code to see what a room holds",
+        "200+ rooms tracked with live availability",
+        "Role-based access for staff across 15+ departments"
+      ]
     },
     {
       "idx": "PRJ-06",
@@ -222,31 +331,60 @@
         "Docker",
         "nginx"
       ],
-      "link": "https://karwatt.taxi"
+      "slug": "karwatt-taxi",
+      "context": "StarSphere",
+      "links": [
+        {
+          "label": "Visit site",
+          "href": "https://karwatt.taxi"
+        }
+      ],
+      "highlights": [
+        "Public landing page for a fully electric taxi platform",
+        "Responsive layout from phone to desktop",
+        "Home, about and contact pages with search-engine metadata",
+        "Deployed with Docker and nginx"
+      ]
     },
     {
       "idx": "PRJ-07",
       "title": "Tajer Baghdad",
       "category": "Gov",
-      "desc": "Certificate of Origin portal for Baghdad traders — an Arabic-first, right-to-left interface.",
+      "desc": "Certificate of Origin portal for Baghdad traders, with an Arabic-first, right-to-left interface.",
       "tags": [
         "Vue 3",
         "Element Plus",
         "Bootstrap",
         "RTL"
+      ],
+      "slug": "tajer-baghdad",
+      "context": "Client work",
+      "highlights": [
+        "Traders request a Certificate of Origin online",
+        "Each trader follows their own transactions",
+        "Certificates can be viewed and exported as PDF",
+        "Arabic-first interface, right to left throughout"
       ]
     },
     {
       "idx": "PRJ-08",
       "title": "EPMS Dashboard",
       "category": "Product",
-      "desc": "Internal dashboard for LightRing built on a typed OpenAPI client, with i18next localization.",
+      "desc": "Internal dashboard for LightRing, built on a typed OpenAPI client with i18next localization.",
       "tags": [
         "React",
         "Vite",
         "TypeScript",
         "i18next",
         "OpenAPI"
+      ],
+      "slug": "epms-dashboard",
+      "context": "LightRing Technology",
+      "highlights": [
+        "Project management for a startup incubator",
+        "Project submission and review, feasibility studies and work plans",
+        "Users, roles and reports behind protected routes",
+        "API calls typed from the OpenAPI specification"
       ]
     },
     {
@@ -258,6 +396,24 @@
         "NestJS",
         "Prisma",
         "Next.js"
+      ],
+      "slug": "dynamic-resume-platform",
+      "context": "Personal project",
+      "links": [
+        {
+          "label": "Front-end code",
+          "href": "https://github.com/amoree-code/Dynamic-Resume-Front"
+        },
+        {
+          "label": "API code",
+          "href": "https://github.com/amoree-code/Dynamic-Resume-API"
+        }
+      ],
+      "highlights": [
+        "A public resume page filled entirely from an API",
+        "A dashboard to edit projects, skills, experience and education",
+        "NestJS API with JWT sign-in and Swagger documentation",
+        "PostgreSQL through Prisma"
       ]
     }
   ],
@@ -268,7 +424,7 @@
       "dates": "Sep 2025 – Present",
       "points": [
         "Build and maintain responsive dashboards and landing pages for the company's client platforms, including RCCM, Riyada and the Karwatt landing page",
-        "Built the agent dashboard of the Technical Support System (live chat, tickets, 4-language i18n) and now building its Web SDK",
+        "Build the agent dashboard (live chat, tickets, 4 languages) and the Web SDK of StarDesk, a real-time support platform",
         "Work with designers on pixel-perfect UI, cross-browser and mobile-first; React 19, Vite, TanStack, Tailwind, shadcn/ui and Next.js"
       ]
     },
@@ -287,7 +443,7 @@
       "role": "Front-end Developer",
       "dates": "Feb 2025 – Jul 2025",
       "points": [
-        "Built the Baghdad Chamber of Commerce document archive — 85,000+ records, 8 permission tiers",
+        "Built the Baghdad Chamber of Commerce document archive: 85,000+ records, 8 permission tiers",
         "Developed interactive, mobile-first interfaces across all device sizes with React, Mantine and Hero UI",
         "Improved website performance and SEO through optimization and best practices"
       ]

@@ -6,6 +6,7 @@ import { Euler, Quaternion, Vector3 } from 'three';
 export type Layout = { pos: Float32Array; quat: Float32Array; scale: Float32Array };
 export type FormationName =
   | 'wall' | 'chart' | 'pulse' | 'mirror' | 'stack'
+  | 'solve' | 'frame'
   | 'globe' | 'minaret' | 'tunnel' | 'medallion' | 'gate';
 
 export type Formation = {
@@ -166,6 +167,64 @@ export const FORMATIONS: Record<FormationName, Formation> = {
     spin: (time) => [0.12, Math.sin(time * 0.55) * 0.3, 0],
     live(p, time) {
       p.z += Math.sin(Math.abs(p.x) * 1.4 - time * 2.2) * 0.14;
+    },
+  },
+
+  // problem solving: loose pieces find their place, hold, and come apart again
+  solve: {
+    fill(n, w, h, put) {
+      const side = Math.floor(Math.sqrt(n));
+      const pitch = (Math.min(w, h) * 0.8) / side;
+      for (let i = 0; i < side * side; i++)
+        for (let kind = 0; kind < 2; kind++)
+          put(i + kind * n, ((i % side) - (side - 1) / 2 + kind * 0.5) * pitch, (Math.floor(i / side) - (side - 1) / 2 + kind * 0.5) * pitch, 0, 0, 0, 1, pitch * 0.96);
+    },
+    spin: (time) => [0.18, Math.sin(time * 0.4) * 0.35, 0],
+    live(p, time) {
+      const a = noise(p.x * 3.1 + p.y * 7.7, 4) * Math.PI * 2;
+      const wave = Math.sin(time * 0.9 - (p.x + p.y) * 0.12) * 1.5 - 0.35;
+      const loose = wave > 0 ? Math.min(1, wave) ** 2 : 0;
+      // outer pieces travel further, and none leaves the box by much
+      const far = loose * Math.hypot(p.x, p.y) * 0.32;
+      p.x += Math.cos(a) * far;
+      p.y += Math.sin(a) * far;
+      p.z += Math.sin(a * 3) * far * 2.4;
+    },
+  },
+
+  // design to production: a page layout, its blocks lifted off the sheet
+  frame: {
+    fill(n, w, h, put) {
+      const W = Math.min(w, h * 1.3) * 0.96;
+      const H = W / 1.3;
+      const lift = (u: number, v: number) => {
+        if (v < 0.11) return 0.2;
+        if (v < 0.17) return -1;
+        if (u < 0.2) return 0.5;
+        if (u < 0.26) return -1;
+        if (v < 0.48) return (u - 0.26) % 0.25 < 0.2 ? 1.3 : -1;
+        return v < 0.54 ? -1 : 0.8;
+      };
+      let cells: [number, number, number][] = [];
+      let pitch = Math.sqrt((W * H) / n) * 0.6;
+      for (; ; pitch *= 1.03) {
+        cells = [];
+        const cols = Math.floor(W / pitch);
+        const rows = Math.floor(H / pitch);
+        for (let r = 0; r < rows; r++)
+          for (let c = 0; c < cols; c++) {
+            const z = lift((c + 0.5) / cols, (r + 0.5) / rows);
+            if (z >= 0) cells.push([(c - (cols - 1) / 2) * pitch, ((rows - 1) / 2 - r) * pitch, z]);
+          }
+        if (cells.length <= n) break;
+      }
+      cells.forEach(([x, y, z], i) => {
+        for (let kind = 0; kind < 2; kind++) put(i + kind * n, x + kind * 0.5 * pitch, y - kind * 0.5 * pitch, z, 0, 0, 1, pitch * (kind ? 0.8 : 0.96));
+      });
+    },
+    spin: (time) => [0.14, -0.42 + Math.sin(time * 0.5) * 0.16, 0],
+    live(p, time) {
+      p.z += Math.sin(time * 1.2 + p.z * 3) * 0.12 * p.z;
     },
   },
 

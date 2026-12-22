@@ -21,7 +21,8 @@ Personal portfolio/resume site for Ameer Abdulkareem Jabbar Lami (front-end deve
 
 ## Architecture
 
-- Entry point: `app/page.tsx` — composes all page sections in order: Header, Hero, About, Workspace, Work, Experience, Contact, Footer.
+- Entry point: `app/page.tsx` — composes all page sections in order: Header, Hero, About, Languages (skills), Experience, Work, Education, Contact.
+- `app/projects/[slug]/page.tsx` — one static page per project, from the `slug`, `links`, `highlights` and `parts` in the data file. Its tile shapes are in `lib/project-scenes.ts`; add an entry there for every new project.
 - `app/layout.tsx` — root shell: loads Merienda font, mounts global `SmoothScroll`, `Cursor`, and background `ParticleField` (three.js), sets SEO metadata/OpenGraph.
 - `data/portfolio.json` — single source of truth for content (stats, skillGroups, projects, experience). Edit this to change resume content, not the components.
 - `lib/portfolio.ts` — typed accessor (`getPortfolioData`) over `data/portfolio.json`; types (`Stat`, `Project`, `Experience`, etc.) defined here.
