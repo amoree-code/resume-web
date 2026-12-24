@@ -31,6 +31,8 @@ export default function ProjectParts({ title, parts, shapes }: { title: string; 
       const pos = dwell(progress * (n - 1));
       slabs.current.forEach((slab, i) => {
         if (!slab) return;
+        const hidden = Math.abs(i - pos) >= 0.8;
+        if (hidden && slab.style.visibility === 'hidden') return;
         const ahead = Math.max(0, i - pos);
         const gone = Math.max(0, pos - i);
         slab.style.transform = `translate3d(0, ${ahead * 85 - gone * 14}%, ${-gone * 320}px) rotateX(${-ahead * 62 + gone * 24}deg)`;
@@ -69,9 +71,9 @@ export default function ProjectParts({ title, parts, shapes }: { title: string; 
               <article key={part.name} ref={(el) => { slabs.current[i] = el; }} className={`deck-slab slab glaze-${GLAZES[i % 3]}`}>
                 <h3><Words by="letter" when="parent" text={part.name} /></h3>
                 <ul>
-                  {part.highlights.map((h, k) => <li key={h}><Words when="parent" delay={0.15 + k * 0.12} text={h} /></li>)}
+                  {part.highlights.map((h, k) => <li key={h}><Words when="parent" delay={0.05 + k * 0.03} text={h} /></li>)}
                 </ul>
-                <p className="fly-tags"><Words when="parent" delay={0.5} text={part.tags.join(', ')} /></p>
+                <p className="fly-tags"><Words when="parent" delay={0.15} text={part.tags.join(', ')} /></p>
                 {part.link && <a className="fly-link" href={part.link} target="_blank" rel="noreferrer">Open {part.name}</a>}
               </article>
             ))}

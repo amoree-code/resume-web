@@ -19,6 +19,9 @@ section. `/design` shows the live parts.
   Project details: `ScrollText`, lit by scroll. Hero: `WordCycle`. Never stack two on one element.
 - **Numbers.** Every section opens with `SectionMark`: number, drawn line, name.
 - **Bars are quiet.** The dock and the project arrows are plain round bars; one gold pill marks the place.
+- **Motion is quick.** Nothing on the first screen waits longer than 0.3s to start, an entrance lasts about
+  half a second and plays once, and anything tied to scroll follows it directly (`scrub: true`).
+  Waiting text holds no 3D transform; use keyframes, so letters give their GPU layers back.
 - **Reduced motion.** No autoplay, no scroll-driven movement: tiles cut from shape to shape and
   the drum and the tunnel become plain lists.
 

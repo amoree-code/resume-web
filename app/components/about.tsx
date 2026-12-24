@@ -51,7 +51,7 @@ export default function About({ services }: { services: Service[] }) {
               {services.map((s, i) => (
                 <article key={s.title} data-on={face === i} data-near={Math.abs(face - i) < 2} className={`drum-face glaze-${GLAZES[i % 4]}`} style={{ '--i': i } as React.CSSProperties}>
                   <h3><Words by="letter" when="parent" text={s.title} /></h3>
-                  <p><Words when="parent" delay={0.15} text={s.description} /></p>
+                  <p><Words when="parent" delay={0.05} text={s.description} /></p>
                 </article>
               ))}
             </div>

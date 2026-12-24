@@ -52,7 +52,7 @@ export default function Experience({ experience }: { experience: Job[] }) {
             <li key={job.company} className="job">
               <article className={`job-slab slab glaze-${GLAZES[i % 3]}`}>
                 <h3><Words by="letter" text={job.company} /></h3>
-                <p className="job-meta"><Words delay={0.2} text={job.role} /><br /><Words delay={0.35} text={job.dates} /></p>
+                <p className="job-meta"><Words delay={0.05} text={job.role} /><br /><Words delay={0.08} text={job.dates} /></p>
                 <ul>
                   {job.points.map((p) => <li key={p}><Words text={p} /></li>)}
                 </ul>

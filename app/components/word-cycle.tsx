@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
+import { useInView } from '@/lib/in-view';
 import { reducedMotion } from '@/lib/stage';
 
 const ROUNDS = 3;
@@ -9,7 +9,7 @@ const ROUNDS = 3;
 /** One slot, several words: letters turn over from one word to the next, then rest on the first. */
 export default function WordCycle({ words, delay }: { words: string[]; delay: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref);
+  const inView = useInView(ref, false);
   const [turn, setTurn] = useState(-1);
 
   useEffect(() => {

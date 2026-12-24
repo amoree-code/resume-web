@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
-import { Color, Fog, type InstancedMesh } from 'three';
+import { Color, DoubleSide, Fog, Mesh, MeshBasicMaterial, PlaneGeometry, PMREMGenerator, Scene, type InstancedMesh } from 'three';
 import { CAMERA_Z, FOV, TileField, tileGeometry } from '@/lib/tile-field';
 
 const subscribeTheme = (cb: () => void) => {
@@ -91,6 +90,64 @@ function Atmosphere({ light }: { light: boolean }) {
   return null;
 }
 
+// [intensity, position, scale, color]: a few glowing panels are all the tiles reflect
+const PANELS: [number, [number, number, number], [number, number], string][] = [
+  [5, [0, 6, 6], [12, 2.5], '#fff6e0'],
+  [3, [-8, 1, 5], [2, 9], '#8fb8ff'],
+  [3, [8, -1, 5], [2, 9], '#ffd98a'],
+];
+
+/** Reflections, drawn once from local shapes: nothing is downloaded. */
+function Reflections() {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    const room = new Scene();
+    room.background = new Color('#0b1c66');
+    const plane = new PlaneGeometry();
+    const panels = PANELS.map(([intensity, at, [w, h], color]) => {
+      const material = new MeshBasicMaterial({ color: new Color(color).multiplyScalar(intensity), side: DoubleSide, toneMapped: false });
+      const panel = new Mesh(plane, material);
+      panel.position.set(...at);
+      panel.scale.set(w, h, 1);
+      panel.lookAt(0, 0, 0);
+      room.add(panel);
+      return material;
+    });
+    const pmrem = new PMREMGenerator(gl);
+    const map = pmrem.fromScene(room);
+    Object.assign(scene, { environment: map.texture });
+    invalidate();
+    pmrem.dispose();
+    plane.dispose();
+    panels.forEach((m) => m.dispose());
+    return () => {
+      Object.assign(scene, { environment: null });
+      map.dispose();
+    };
+  }, [gl, scene, invalidate]);
+  return null;
+}
+
+const SAMPLE = 40; // frames
+
+/** Slow graphics card: draw fewer pixels instead of dropping frames. */
+function AdaptiveResolution({ onSlow }: { onSlow: () => void }) {
+  const seen = useRef({ frames: 0, time: 0 });
+  useFrame((_, delta) => {
+    const s = seen.current;
+    if (delta > 0.25) return; // the tab was in the background
+    s.frames++;
+    s.time += delta;
+    if (s.frames < SAMPLE) return;
+    if (s.time / s.frames > 1 / 48) onSlow();
+    s.frames = 0;
+    s.time = 0;
+  });
+  return null;
+}
+
 function hasWebGL() {
   try {
     return !!document.createElement('canvas').getContext('webgl2');
@@ -103,12 +160,13 @@ export default function Scene3D() {
   const light = useSyncExternalStore(subscribeTheme, isLight, () => false);
   const pathname = usePathname();
   const [ok] = useState(hasWebGL);
+  const [dpr, setDpr] = useState(() => Math.min(window.devicePixelRatio, 1.5));
   const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!ok) return null;
 
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={dpr}
       frameloop={still ? 'demand' : 'always'}
       camera={{ position: [0, 0, CAMERA_Z], fov: FOV, near: 0.1, far: 90 }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
@@ -116,13 +174,8 @@ export default function Scene3D() {
       <ambientLight intensity={light ? 0.9 : 0.5} />
       <directionalLight position={[-6, 9, 12]} intensity={light ? 2.4 : 2} color="#fff3d6" />
       <directionalLight position={[9, -5, 7]} intensity={0.9} color="#5fd8ff" />
-      {/* lit by local shapes only: nothing is downloaded */}
-      <Environment frames={1} resolution={128}>
-        <color attach="background" args={['#0b1c66']} />
-        <Lightformer intensity={5} position={[0, 6, 6]} scale={[12, 2.5, 1]} color="#fff6e0" />
-        <Lightformer intensity={3} position={[-8, 1, 5]} rotation-y={Math.PI / 3} scale={[2, 9, 1]} color="#8fb8ff" />
-        <Lightformer intensity={3} position={[8, -1, 5]} rotation-y={-Math.PI / 3} scale={[2, 9, 1]} color="#ffd98a" />
-      </Environment>
+      <Reflections />
+      {!still && <AdaptiveResolution onSlow={() => setDpr((d) => Math.min(d, Math.max(0.75, d - 0.25)))} />}
       <Atmosphere light={light} />
       {/* a new page has new shapes: rebuild the swarm for it */}
       <Tiles key={pathname} still={still} light={light} />

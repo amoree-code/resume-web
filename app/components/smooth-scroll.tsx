@@ -16,8 +16,8 @@ export default function SmoothScroll() {
 
     const lenis = new Lenis({
       autoRaf: false,
-      duration: 1.1,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
+      // short glide: the page answers the wheel at once and rests in under half a second
+      lerp: 0.18,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

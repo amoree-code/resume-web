@@ -15,9 +15,9 @@ export default function Hero({ stats, summary }: { stats: Stat[]; summary: strin
       <div className="wrap hero-inner">
         <HeroTitle />
         <p className="hero-lead">
-          <Words delay={1.1} text={summary} />
+          <Words delay={0.15} text={summary} />
         </p>
-        <div className="hero-actions rise" style={{ '--d': '1.5s' } as React.CSSProperties}>
+        <div className="hero-actions rise" style={{ '--d': '0.2s' } as React.CSSProperties}>
           <Link href="/#work" className="btn btn-gold" data-magnetic>View projects</Link>
           <CvDownloadButton />
           <nav aria-label="Social links" className="hero-social">
@@ -36,15 +36,15 @@ export default function Hero({ stats, summary }: { stats: Stat[]; summary: strin
             ))}
           </nav>
         </div>
-        <dl className="hero-stats rise" style={{ '--d': '1.7s' } as React.CSSProperties}>
+        <dl className="hero-stats rise" style={{ '--d': '0.25s' } as React.CSSProperties}>
           {stats.map((s) => (
             <div key={s.label}>
               <dt>{s.label}</dt>
-              <dd><CountUp value={s.num} delay={1.7} /></dd>
+              <dd><CountUp value={s.num} delay={0.25} /></dd>
             </div>
           ))}
         </dl>
-        <p className="hero-status rise" style={{ '--d': '1.9s' } as React.CSSProperties}>Available for work in Baghdad, Iraq</p>
+        <p className="hero-status rise" style={{ '--d': '0.3s' } as React.CSSProperties}>Available for work in Baghdad, Iraq</p>
       </div>
     </section>
   );
