@@ -22,6 +22,8 @@ section. `/design` shows the live parts.
 - **Motion is quick.** Nothing on the first screen waits longer than 0.3s to start, an entrance lasts about
   half a second and plays once, and anything tied to scroll follows it directly (`scrub: true`).
   Waiting text holds no 3D transform; use keyframes, so letters give their GPU layers back.
+- **First screen needs no script.** Its text uses `trigger="mount"` or `when="load"`, which are CSS only, so it
+  shows on a slow connection before the JavaScript arrives.
 - **Reduced motion.** No autoplay, no scroll-driven movement: tiles cut from shape to shape and
   the drum and the tunnel become plain lists.
 

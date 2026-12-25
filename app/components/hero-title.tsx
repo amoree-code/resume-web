@@ -38,7 +38,7 @@ export default function HeroTitle() {
           <SplitReveal as="span" trigger="mount" delay={0.05 + i * 0.08} text={line} />
         </span>
       ))}
-      <span className="hero-line" aria-hidden="true"><WordCycle words={FOR} delay={0.3} /></span>
+      <span className="hero-line" aria-hidden="true"><WordCycle words={FOR} /></span>
     </h1>
   );
 }

@@ -5,13 +5,14 @@ import { useInView } from '@/lib/in-view';
 
 /**
  * Text that sets itself: word by word, or letter by letter.
+ * `when="load"` plays at once and needs no script: use it on the first screen.
  * `when="view"` plays as it scrolls in; `when="parent"` waits for a [data-on] or [data-current] ancestor.
  * All movement is CSS (`.words` in globals.css), so nothing else may animate these spans.
  */
 function Words({ text, by = 'word', when = 'view', delay = 0 }: {
   text: string;
   by?: 'word' | 'letter';
-  when?: 'view' | 'parent';
+  when?: 'load' | 'view' | 'parent';
   delay?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -21,7 +22,7 @@ function Words({ text, by = 'word', when = 'view', delay = 0 }: {
   const starts = words.map((_, i) => words.slice(0, i).join('').length);
 
   return (
-    <span ref={ref} className="words" data-by={by} data-in={when === 'view' ? inView : undefined} style={{ '--d': `${delay}s` } as React.CSSProperties}>
+    <span ref={ref} className="words" data-by={by} data-in={when === 'load' ? true : when === 'view' ? inView : undefined} style={{ '--d': `${delay}s` } as React.CSSProperties}>
       {words.map((word, i) => (
         <span key={i}>
           {by === 'word' ? (

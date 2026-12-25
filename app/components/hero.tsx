@@ -15,7 +15,7 @@ export default function Hero({ stats, summary }: { stats: Stat[]; summary: strin
       <div className="wrap hero-inner">
         <HeroTitle />
         <p className="hero-lead">
-          <Words delay={0.15} text={summary} />
+          <Words when="load" delay={0.15} text={summary} />
         </p>
         <div className="hero-actions rise" style={{ '--d': '0.2s' } as React.CSSProperties}>
           <Link href="/#work" className="btn btn-gold" data-magnetic>View projects</Link>
