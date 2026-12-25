@@ -1,21 +1,21 @@
 'use client';
 
-import { useRef } from 'react';
-import { useInView } from 'framer-motion';
+import { memo, useRef } from 'react';
+import { useInView } from '@/lib/in-view';
 
 /**
  * Text that sets itself: word by word, or letter by letter.
  * `when="view"` plays as it scrolls in; `when="parent"` waits for a [data-on] or [data-current] ancestor.
  * All movement is CSS (`.words` in globals.css), so nothing else may animate these spans.
  */
-export default function Words({ text, by = 'word', when = 'view', delay = 0 }: {
+function Words({ text, by = 'word', when = 'view', delay = 0 }: {
   text: string;
   by?: 'word' | 'letter';
   when?: 'view' | 'parent';
   delay?: number;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { margin: '0px 0px -8% 0px' });
+  const inView = useInView(ref);
   const words = text.split(' ');
   // letters keep counting across words
   const starts = words.map((_, i) => words.slice(0, i).join('').length);
@@ -37,3 +37,6 @@ export default function Words({ text, by = 'word', when = 'view', delay = 0 }: {
     </span>
   );
 }
+
+// sections re-render on every scroll step; their text does not change
+export default memo(Words);

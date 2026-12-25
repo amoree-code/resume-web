@@ -46,7 +46,7 @@ export default function Education({ education, spokenLanguages }: { education: E
         {education.map((ed) => (
           <div key={ed.title} className="diploma">
             <h3><Words by="letter" text={ed.title} /></h3>
-            <p><Words delay={0.2} text={`${ed.place}, ${ed.dates}`} />{ed.note && <><br /><Words delay={0.3} text={ed.note} /></>}</p>
+            <p><Words delay={0.05} text={`${ed.place}, ${ed.dates}`} />{ed.note && <><br /><Words delay={0.08} text={ed.note} /></>}</p>
           </div>
         ))}
         <div ref={grid} className="stairs-pair">

@@ -23,7 +23,7 @@ export default function HeroTitle() {
       gsap.utils.toArray<HTMLElement>('.hero-line').forEach((line, i) => {
         gsap.fromTo(line, { x: 0, rotate: 0, opacity: 1 }, {
           x: -90 - i * 130, rotate: -3 - i * 2, opacity: 0, ease: 'none', transformOrigin: '0% 100%',
-          scrollTrigger: { trigger: ref.current, start: 'top 12%', end: 'bottom top', scrub: 0.3 },
+          scrollTrigger: { trigger: ref.current, start: 'top 12%', end: 'bottom top', scrub: true },
         });
       });
     }, ref);
@@ -35,10 +35,10 @@ export default function HeroTitle() {
       <span className="hero-name" aria-hidden="true">{PERSON.name}, {PERSON.shortTitle}</span>
       {LINES.map((line, i) => (
         <span key={line} className="hero-line" aria-hidden="true">
-          <SplitReveal as="span" trigger="mount" delay={0.35 + i * 0.25} text={line} />
+          <SplitReveal as="span" trigger="mount" delay={0.05 + i * 0.08} text={line} />
         </span>
       ))}
-      <span className="hero-line" aria-hidden="true"><WordCycle words={FOR} delay={1} /></span>
+      <span className="hero-line" aria-hidden="true"><WordCycle words={FOR} delay={0.3} /></span>
     </h1>
   );
 }

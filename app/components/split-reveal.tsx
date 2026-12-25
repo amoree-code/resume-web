@@ -41,9 +41,11 @@ export default function SplitReveal({
         el.querySelectorAll('.flip'),
         { rotateX: -105, yPercent: 45, opacity: 0, transformPerspective: 700, transformOrigin: '50% 100% -0.4em' },
         {
-          rotateX: 0, yPercent: 0, opacity: 1, duration: 1.1, delay, ease: 'back.out(1.5)', stagger: 0.022,
+          rotateX: 0, yPercent: 0, opacity: 1, duration: 0.55, delay, ease: 'back.out(1.5)', stagger: 0.01,
+          // a finished letter gives its GPU layer back
+          clearProps: 'transform,transformOrigin,willChange',
           scrollTrigger: trigger === 'scroll'
-            ? { trigger: el, start: 'top 86%', toggleActions: 'play none none reverse' }
+            ? { trigger: el, start: 'top 96%', once: true }
             : undefined,
         },
       );

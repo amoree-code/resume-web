@@ -33,11 +33,13 @@ export default function Work({ projects }: { projects: Project[] }) {
         // slabs with sub-products leave gaps, so the next one waits until the move starts
         const wait = projects[i - 1]?.parts ? 0.7 : 1;
         const shown = d >= 0 ? 1 - clamp01((d - wait) / 0.25) : 1 - clamp01((gone - 0.55) / 0.1);
+        // most slabs are out of sight; leave them alone
+        if (shown <= 0.01 && card.style.visibility === 'hidden') return;
         card.style.transform = `translate3d(${side * (Math.min(ahead, 1) * 34 + gone * 105)}vw, ${-ahead * 7}vh, ${-ahead * 1150 + gone * 880}px) rotateY(${-side * Math.min(ahead, 1) * 28 + side * gone * 34}deg)`;
         card.style.opacity = `${shown}`;
         card.style.visibility = shown > 0.01 ? 'visible' : 'hidden';
         card.style.zIndex = `${n - i}`;
-        card.style.setProperty('--open', `${clamp01(1 - Math.abs(d) * 2)}`);
+        if (projects[i].parts) card.style.setProperty('--open', `${clamp01(1 - Math.abs(d) * 2)}`);
         card.dataset.current = `${Math.abs(d) < 0.5}`;
       });
       setAt(Math.round(pos));
@@ -80,9 +82,9 @@ export default function Work({ projects }: { projects: Project[] }) {
             <article key={p.idx} ref={(el) => { cards.current[i] = el; }} className={`fly-card glaze-${GLAZES[i % 3]}`} data-parts={!!p.parts}>
               <div className="fly-main slab">
                 <h3><Words by="letter" when="parent" text={p.title} /></h3>
-                <p className="fly-desc"><Words when="parent" delay={0.15} text={p.desc} /></p>
+                <p className="fly-desc"><Words when="parent" delay={0.05} text={p.desc} /></p>
                 {p.metric && <p className="fly-metric"><strong>{p.metric}</strong> {p.metricLabel}</p>}
-                <p className="fly-tags"><Words when="parent" delay={0.3} text={p.tags.join(', ')} /></p>
+                <p className="fly-tags"><Words when="parent" delay={0.1} text={p.tags.join(', ')} /></p>
                 <p className="fly-links">
                   <Link className="fly-open" data-cursor="View" href={`/projects/${p.slug}`} aria-label={`${p.title}: full details`}>Full details</Link>
                   {p.links?.map((l) => (
@@ -94,8 +96,8 @@ export default function Work({ projects }: { projects: Project[] }) {
                 <ul className="fly-parts">
                   {p.parts.map((part, k) => (
                     <li key={part.name} className="slab" style={{ '--k': k } as React.CSSProperties}>
-                      <h4><Link href={`/projects/${p.slug}#${partSlug(part.name)}`}><Words by="letter" when="parent" delay={0.2 + k * 0.15} text={part.name} /></Link></h4>
-                      <p><Words when="parent" delay={0.35 + k * 0.15} text={part.desc} /></p>
+                      <h4><Link href={`/projects/${p.slug}#${partSlug(part.name)}`}><Words by="letter" when="parent" delay={0.05 + k * 0.04} text={part.name} /></Link></h4>
+                      <p><Words when="parent" delay={0.1 + k * 0.04} text={part.desc} /></p>
                     </li>
                   ))}
                 </ul>

@@ -23,6 +23,6 @@ export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 export function scrollToStep(section: HTMLElement, i: number, n: number) {
   const rect = section.getBoundingClientRect();
   const top = window.scrollY + rect.top + (rect.height - window.innerHeight) * (n > 1 ? i / (n - 1) : 0);
-  if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.1 });
+  if (window.__lenis) window.__lenis.scrollTo(top, { duration: 0.6 });
   else window.scrollTo({ top });
 }

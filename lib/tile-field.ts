@@ -173,7 +173,7 @@ export class TileField {
     const age = time - shock.at;
     const shocking = !still && age >= 0 && age < 2.4;
     const push = !still && pointer.on && !(f < 0.5 ? A.form.still : B.form.still);
-    const follow = still || !this.started ? 1 : 1 - Math.exp(-input.dt * 9);
+    const follow = still || !this.started ? 1 : 1 - Math.exp(-input.dt * 18);
     const life = time - input.born;
 
     for (let t = 0; t < this.count; t++) {
@@ -227,8 +227,8 @@ export class TileField {
         }
       }
       // opening: tiles fly out of the dark and lock into place
-      if (!still && life < 3.2) {
-        const q = clamp01((life - 0.15 - rnd * 1.3) / 1.5);
+      if (!still && life < 1.5) {
+        const q = clamp01((life - rnd * 0.5) / 0.9);
         const o = 1 - (1 - q) ** 4;
         if (o < 1) {
           tmpB.set((noise(t, 11) - 0.5) * 34, (noise(t, 12) - 0.5) * 24, -14 - noise(t, 13) * 34);
