@@ -18,10 +18,14 @@ section. `/design` shows the live parts.
   (CSS, by word or letter; inside the drum, cards and slabs it waits for `data-on`/`data-current`).
   Project details: `ScrollText`, lit by scroll. Hero: `WordCycle`. Never stack two on one element.
 - **Numbers.** Every section opens with `SectionMark`: number, drawn line, name.
-- **Bars are quiet.** The dock and the project arrows are plain round bars; one gold pill marks the place.
+- **No floating bars.** The page has a top line only (name, resume, theme); scrolling is the navigation.
 - **Motion is quick.** Nothing on the first screen waits longer than 0.3s to start, an entrance lasts about
   half a second and plays once, and anything tied to scroll follows it directly (`scrub: true`).
   Waiting text holds no 3D transform; use keyframes, so letters give their GPU layers back.
+- **First screen needs no script.** Its text uses `trigger="mount"` or `when="load"`, which are CSS only, so it
+  shows on a slow connection before the JavaScript arrives.
+- **Every step fits its screen.** From 320px wide up, a sticky step never runs under its title or off the bottom.
+  A phone on its side puts text left and shape right, like a laptop.
 - **Reduced motion.** No autoplay, no scroll-driven movement: tiles cut from shape to shape and
   the drum and the tunnel become plain lists.
 

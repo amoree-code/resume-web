@@ -56,9 +56,9 @@ export default async function ProjectPage({ params }: Props) {
             <div className="pj-hero-copy">
               <Link href="/#work" className="textlink">All projects</Link>
               <SplitReveal as="h1" trigger="mount" delay={0.05} className="pj-title" text={p.title} />
-              <p className="pj-context"><Words delay={0.12} text={`${p.context}, project ${index + 1} of ${projects.length}`} /></p>
-              <p className="pj-desc"><Words delay={0.18} text={p.desc} /></p>
-              {p.metric && <p className="fly-metric"><strong><CountUp value={p.metric} delay={0.25} /></strong> <Words delay={0.25} text={p.metricLabel!} /></p>}
+              <p className="pj-context"><Words when="load" delay={0.12} text={`${p.context}, project ${index + 1} of ${projects.length}`} /></p>
+              <p className="pj-desc"><Words when="load" delay={0.18} text={p.desc} /></p>
+              {p.metric && <p className="fly-metric"><strong><CountUp value={p.metric} delay={0.25} /></strong> <Words when="load" delay={0.25} text={p.metricLabel!} /></p>}
               {p.links && (
                 <div className="hero-actions">
                   {p.links.map((l, i) => (

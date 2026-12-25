@@ -16,7 +16,10 @@ function tokenize(text: string): Token[] {
   );
 }
 
-/** A heading whose letters turn over in 3D, like tiles being set. */
+/**
+ * A heading whose letters turn over in 3D, like tiles being set.
+ * `trigger="mount"` is CSS only, so a first-screen heading never waits for scripts.
+ */
 export default function SplitReveal({
   text, as: Tag = 'h2', className, trigger = 'scroll', delay = 0, prefix, label,
 }: {
@@ -32,10 +35,12 @@ export default function SplitReveal({
 }) {
   const ref = useRef<HTMLElement>(null);
   const tokens = tokenize(text);
+  const starts = tokens.map((_, i) => tokens.slice(0, i).reduce((n, t) => n + t.word.length, 0));
+  const mount = trigger === 'mount';
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reducedMotion()) return;
+    if (!el || trigger === 'mount' || reducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el.querySelectorAll('.flip'),
@@ -44,9 +49,7 @@ export default function SplitReveal({
           rotateX: 0, yPercent: 0, opacity: 1, duration: 0.55, delay, ease: 'back.out(1.5)', stagger: 0.01,
           // a finished letter gives its GPU layer back
           clearProps: 'transform,transformOrigin,willChange',
-          scrollTrigger: trigger === 'scroll'
-            ? { trigger: el, start: 'top 96%', once: true }
-            : undefined,
+          scrollTrigger: { trigger: el, start: 'top 96%', once: true },
         },
       );
     }, el);
@@ -54,12 +57,12 @@ export default function SplitReveal({
   }, [trigger, delay]);
 
   return (
-    <Tag ref={ref as never} className={className} aria-label={label ?? text.replaceAll('*', '')}>
+    <Tag ref={ref as never} className={className} aria-label={label ?? text.replaceAll('*', '')} data-mount={mount || undefined} style={mount ? { '--d': `${delay}s` } as React.CSSProperties : undefined}>
       {prefix}
       {tokens.map((t, i) => (
         <Fragment key={i}>
           <span className={t.em ? 'flip-word gold' : 'flip-word'} aria-hidden="true">
-            {[...t.word].map((ch, j) => <span key={j} className="flip">{ch}</span>)}
+            {[...t.word].map((ch, j) => <span key={j} className="flip" style={mount ? { '--w': starts[i] + j } as React.CSSProperties : undefined}>{ch}</span>)}
           </span>
           {i < tokens.length - 1 ? ' ' : null}
         </Fragment>
