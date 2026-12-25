@@ -11,15 +11,23 @@ const subscribeTheme = (cb: () => void) => {
   o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   return () => o.disconnect();
 };
+// upright phones stack shape over text; everything wider puts them side by side
+const UPRIGHT = '(max-width: 859px) and (orientation: portrait)';
+const subscribeUpright = (cb: () => void) => {
+  const q = window.matchMedia(UPRIGHT);
+  q.addEventListener('change', cb);
+  return () => q.removeEventListener('change', cb);
+};
+const isUpright = () => window.matchMedia(UPRIGHT).matches;
 const isLight = () => document.documentElement.dataset.theme === 'light';
 
-function Tiles({ still, light }: { still: boolean; light: boolean }) {
+function Tiles({ still, light, upright }: { still: boolean; light: boolean; upright: boolean }) {
   const stars = useRef<InstancedMesh>(null);
   const crosses = useRef<InstancedMesh>(null);
   const invalidate = useThree((s) => s.invalidate);
   const [field] = useState(() => {
-    const compact = window.innerWidth < 860;
-    return new TileField(compact ? 170 : 280, compact);
+    const phone = Math.min(window.innerWidth, window.innerHeight) < 600;
+    return new TileField(upright || phone ? 170 : 280, upright);
   });
   const star = useMemo(() => tileGeometry('star'), []);
   const cross = useMemo(() => tileGeometry('cross'), []);
@@ -158,6 +166,7 @@ function hasWebGL() {
 
 export default function Scene3D() {
   const light = useSyncExternalStore(subscribeTheme, isLight, () => false);
+  const upright = useSyncExternalStore(subscribeUpright, isUpright, () => false);
   const pathname = usePathname();
   const [ok] = useState(hasWebGL);
   const [dpr, setDpr] = useState(() => Math.min(window.devicePixelRatio, 1.5));
@@ -177,8 +186,8 @@ export default function Scene3D() {
       <Reflections />
       {!still && <AdaptiveResolution onSlow={() => setDpr((d) => Math.min(d, Math.max(0.75, d - 0.25)))} />}
       <Atmosphere light={light} />
-      {/* a new page has new shapes: rebuild the swarm for it */}
-      <Tiles key={pathname} still={still} light={light} />
+      {/* a new page, or a turned phone, has new shapes: rebuild the swarm for it */}
+      <Tiles key={`${pathname}${upright}`} still={still} light={light} upright={upright} />
     </Canvas>
   );
 }

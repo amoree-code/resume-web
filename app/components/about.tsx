@@ -5,9 +5,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SplitReveal from './split-reveal';
 import SectionMark from './section-mark';
-import Star from './star';
 import Words from './words';
-import { dwell, reducedMotion, scrollToStep } from '@/lib/stage';
+import { dwell, reducedMotion } from '@/lib/stage';
 import type { Service } from '@/lib/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -55,13 +54,6 @@ export default function About({ services }: { services: Service[] }) {
                 </article>
               ))}
             </div>
-          </div>
-          <div className="steps" role="group" aria-label="Services">
-            {services.map((s, i) => (
-              <button key={s.title} type="button" aria-label={s.title} aria-current={face === i ? 'true' : undefined} onClick={() => section.current && scrollToStep(section.current, i, n)}>
-                <Star size={22} />
-              </button>
-            ))}
           </div>
         </div>
         <div className="about-box" data-box aria-hidden="true" />

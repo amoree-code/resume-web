@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SectionMark from './section-mark';
@@ -18,7 +18,6 @@ const GLAZES = ['gold', 'turquoise', 'cream'];
 export default function ProjectParts({ title, parts, shapes }: { title: string; parts: ProjectPart[]; shapes: FormationName[] }) {
   const section = useRef<HTMLElement>(null);
   const slabs = useRef<(HTMLElement | null)[]>([]);
-  const [at, setAt] = useState(0);
   const n = parts.length;
 
   useEffect(() => {
@@ -40,7 +39,6 @@ export default function ProjectParts({ title, parts, shapes }: { title: string; 
         slab.style.visibility = ahead + gone < 0.8 ? 'visible' : 'hidden';
         slab.dataset.current = `${ahead + gone < 0.5}`;
       });
-      setAt(Math.round(pos));
     };
     turn(0);
     const st = ScrollTrigger.create({
@@ -76,11 +74,6 @@ export default function ProjectParts({ title, parts, shapes }: { title: string; 
                 <p className="fly-tags"><Words when="parent" delay={0.15} text={part.tags.join(', ')} /></p>
                 {part.link && <a className="fly-link" href={part.link} target="_blank" rel="noreferrer">Open {part.name}</a>}
               </article>
-            ))}
-          </div>
-          <div className="part-tabs" role="group" aria-label="Products">
-            {parts.map((p, i) => (
-              <button key={p.name} type="button" aria-current={at === i ? 'true' : undefined} onClick={() => section.current && scrollToStep(section.current, i, n)}>{p.name}</button>
             ))}
           </div>
         </div>

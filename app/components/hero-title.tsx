@@ -19,11 +19,13 @@ export default function HeroTitle() {
   // on the way out each line leaves at its own speed
   useEffect(() => {
     if (reducedMotion()) return;
+    // on phones the intro is still being read below, so the lines wait longer and travel less
+    const phone = window.innerWidth < 860 || window.innerHeight <= 500;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.hero-line').forEach((line, i) => {
         gsap.fromTo(line, { x: 0, rotate: 0, opacity: 1 }, {
-          x: -90 - i * 130, rotate: -3 - i * 2, opacity: 0, ease: 'none', transformOrigin: '0% 100%',
-          scrollTrigger: { trigger: ref.current, start: 'top 12%', end: 'bottom top', scrub: true },
+          x: phone ? -30 - i * 20 : -90 - i * 130, rotate: -3 - i * 2, opacity: 0, ease: 'none', transformOrigin: '0% 100%',
+          scrollTrigger: { trigger: ref.current, start: phone ? 'top 2%' : 'top 12%', end: 'bottom top', scrub: true },
         });
       });
     }, ref);

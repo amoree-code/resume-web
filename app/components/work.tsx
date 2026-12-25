@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import SplitReveal from './split-reveal';
 import Words from './words';
 import { clamp01, dwell, reducedMotion, scrollToStep } from '@/lib/stage';
-import { KIND_LABELS, partSlug, type Project } from '@/lib/portfolio';
+import { partSlug, type Project } from '@/lib/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +17,7 @@ const GLAZES = ['gold', 'turquoise', 'cream'];
 export default function Work({ projects }: { projects: Project[] }) {
   const section = useRef<HTMLElement>(null);
   const cards = useRef<(HTMLElement | null)[]>([]);
-  const [at, setAt] = useState(0);
+  const at = useRef(0);
   const n = projects.length;
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function Work({ projects }: { projects: Project[] }) {
         if (projects[i].parts) card.style.setProperty('--open', `${clamp01(1 - Math.abs(d) * 2)}`);
         card.dataset.current = `${Math.abs(d) < 0.5}`;
       });
-      setAt(Math.round(pos));
+      at.current = Math.round(pos);
     };
     fly(0);
     const st = ScrollTrigger.create({
@@ -67,8 +67,8 @@ export default function Work({ projects }: { projects: Project[] }) {
       data-scene="tunnel"
       style={{ '--n': n } as React.CSSProperties}
       onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') go(at + 1);
-        if (e.key === 'ArrowLeft') go(at - 1);
+        if (e.key === 'ArrowRight') go(at.current + 1);
+        if (e.key === 'ArrowLeft') go(at.current - 1);
       }}
     >
       <div className="work-stage" data-box>
@@ -104,15 +104,6 @@ export default function Work({ projects }: { projects: Project[] }) {
               )}
             </article>
           ))}
-        </div>
-        <div className="work-nav" role="group" aria-label="Projects">
-          <button type="button" className="work-arrow" aria-label="Previous project" disabled={at === 0} onClick={() => go(at - 1)}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
-          </button>
-          <p className="work-count" aria-live="polite"><span className="work-kind">{KIND_LABELS[projects[at].kind]}</span> {at + 1} / {n}</p>
-          <button type="button" className="work-arrow" aria-label="Next project" disabled={at === n - 1} onClick={() => go(at + 1)}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
-          </button>
         </div>
       </div>
     </section>
